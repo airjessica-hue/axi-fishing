@@ -1,0 +1,278 @@
+{
+  "luyu": {
+    "name": "鲈鱼（加州鲈）",
+    "sci": "Micropterus salmoides",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/luyu_512.webp",
+    "cutout": "阿汐有渔/01_设计/资产/fish/canonical/luyu.png",
+    "card": "阿汐有渔/01_设计/资产/fish/canonical/luyu_card_latest.png",
+    "source": "live_cards_final12_v2.png 第1行第2张（最新版，鱼更大）",
+    "note": "旧卡/旧抠图已归档 _assets_archive/luyu；取图只读本索引"
+  },
+  "qingyu": {
+    "name": "青鱼",
+    "sci": "Mylopharyngodon piceus",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/qingyu.png",
+    "credit": "Ryan Hagerty / USFWS · Public domain",
+    "source": "Wikimedia Commons: Black carp adult.png"
+  },
+  "bianyu": {
+    "name": "鳊鱼（武昌鱼）",
+    "sci": "Megalobrama amblycephala",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/bianyu.png",
+    "credit": "Totti · CC BY-SA 4.0",
+    "source": "Wikimedia Commons: Megalobrama amblycephala Kasumigaura2.jpg（单鱼全须全尾）"
+  },
+  "guiyu": {
+    "name": "鳜鱼",
+    "sci": "Siniperca chuatsi",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/guiyu.png",
+    "credit": "LukaE · CC BY-SA 4.0",
+    "source": "Wikimedia Commons: Окунь ауха.jpg（自然光，单鱼）",
+    "note": "替换蓝底水族箱图"
+  },
+  "nianyu": {
+    "name": "鲶鱼",
+    "sci": "Silurus asotus",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/nianyu.png",
+    "credit": "yajapin / iNaturalist · CC BY",
+    "source": "iNaturalist obs 390306356（水下整鱼，无拟饵）",
+    "note": "换用无拟饵整鱼；水下拍摄已做去色/提亮"
+  },
+  "makou": {
+    "name": "马口鱼",
+    "sci": "Opsariichthys bidens",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/makou.png",
+    "credit": "zinogre / iNaturalist · CC BY-SA",
+    "source": "iNaturalist obs 50696243"
+  },
+  "baitiao": {
+    "name": "白条",
+    "sci": "Hemiculter leucisculus",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/baitiao.png",
+    "credit": "Yung-Lun Lin · CC BY 4.0",
+    "source": "Wikimedia Commons: Hemiculter leucisculus"
+  },
+  "heidiao": {
+    "name": "黑鲷",
+    "sci": "Acanthopagrus schlegelii",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/heidiao.png",
+    "credit": "TMDSA · CC BY-SA 3.0",
+    "source": "Wikimedia Commons: Black Porgy.JPG"
+  },
+  "hailu": {
+    "name": "海鲈",
+    "sci": "Lateolabrax maculatus",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/hailu.png",
+    "credit": "Vineyard（待核）· CC BY-SA 3.0",
+    "source": "Wikimedia Commons: Sea Bass (side).jpg"
+  },
+  "bayu": {
+    "name": "鲅鱼",
+    "sci": "Scomberomorus niphonius",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/bayu.png",
+    "credit": "tongks22 / iNaturalist · CC BY",
+    "source": "iNaturalist obs 337484560"
+  },
+  "shiban": {
+    "name": "石斑（青石斑）",
+    "sci": "Epinephelus awoara",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/shiban.png",
+    "credit": "Totti · CC BY-SA 4.0",
+    "source": "Wikimedia Commons: Epinephelus awoara AQUAS.jpg"
+  },
+  "yongyu": {
+    "name": "鳙鱼",
+    "sci": "Hypophthalmichthys nobilis",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/yongyu.png",
+    "credit": "mark6mauno · CC BY-SA 2.0",
+    "source": "Wikimedia Commons: Hypophthalmichthys nobilis (Bighead carp).jpg"
+  },
+  "lianyu": {
+    "name": "鲢鱼",
+    "sci": "Hypophthalmichthys molitrix",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/lianyu.webp",
+    "credit": "user:Tdk / Wikimedia Commons · CC BY-SA 3.0",
+    "source": "assets_fish/512/lianyu.webp（白鲢）",
+    "note": "与鳙鱼拆分；钓点合并标注「鲢鳙」未计入分布"
+  },
+  "zhanghong": {
+    "name": "章红",
+    "sci": "Seriola dumerili",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/zhanghong.png",
+    "credit": "NOAA Photo Library · CC BY 2.0",
+    "source": "Wikimedia Commons / iNaturalist（CC 授权）"
+  },
+  "huangtiaoyu": {
+    "name": "黄条鰤",
+    "sci": "Seriola lalandi",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/huangtiaoyu.png",
+    "credit": "brian gratwicke · CC BY 2.0",
+    "source": "Wikimedia Commons / iNaturalist（CC 授权）"
+  },
+  "lalun": {
+    "name": "拉仑",
+    "sci": "Elagatis bipinnulata",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/lalun.png",
+    "credit": "Hugues Evano / IFREMER · CC BY 4.0",
+    "source": "Wikimedia Commons / iNaturalist（CC 授权）"
+  },
+  "jiangjunjia": {
+    "name": "将军甲",
+    "sci": "Sargocentron diadema",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/jiangjunjia.png",
+    "credit": "Julien Bidet · CC BY-SA 4.0",
+    "source": "Wikimedia Commons / iNaturalist（CC 授权）"
+  },
+  "heitou": {
+    "name": "黑头",
+    "sci": "Sebastes schlegelii",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/heitou.png",
+    "credit": "Totti · CC BY-SA 4.0",
+    "source": "Wikimedia Commons / iNaturalist（CC 授权）"
+  },
+  "shijiugong": {
+    "name": "石九公",
+    "sci": "Sebastiscus marmoratus",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/shijiugong.png",
+    "credit": "Totti · CC BY-SA 4.0",
+    "source": "Wikimedia Commons / iNaturalist（CC 授权）"
+  },
+  "huangqi": {
+    "name": "黄鳍金枪",
+    "sci": "Thunnus albacares",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/huangqi.png",
+    "credit": "NOAA / NURP · Public domain",
+    "source": "Wikimedia Commons / iNaturalist（CC 授权）"
+  },
+  "changqi": {
+    "name": "长鳍金枪",
+    "sci": "Thunnus alalunga",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/changqi.png",
+    "credit": "Hugues Evano / IFREMER · CC BY 4.0",
+    "source": "Wikimedia Commons / iNaturalist（CC 授权）"
+  },
+  "dayan": {
+    "name": "大眼金枪",
+    "sci": "Thunnus obesus",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/dayan.png",
+    "credit": "Allen Shimada / NOAA · Public domain",
+    "source": "Wikimedia Commons / iNaturalist（CC 授权）"
+  },
+  "zhendiao2": {
+    "name": "真鲷",
+    "sci": "Pagrus major",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/zhendiao2.png",
+    "credit": "Miya · CC BY-SA 3.0",
+    "source": "Wikimedia Commons（CC 授权）"
+  },
+  "juncao": {
+    "name": "军曹鱼",
+    "sci": "Rachycentron canadum",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/juncao.png",
+    "credit": "D Ross Robertson · Public domain",
+    "source": "Wikimedia Commons（CC 授权）"
+  },
+  "guitoudao": {
+    "name": "鬼头刀",
+    "sci": "Coryphaena hippurus",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/guitoudao.png",
+    "credit": "Hugues Evano / IFREMER · CC BY 4.0",
+    "source": "Wikimedia Commons（CC 授权）"
+  },
+  "zhujia": {
+    "name": "竹荚鱼",
+    "sci": "Trachurus japonicus",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/zhujia.png",
+    "credit": "Totti · CC BY-SA 4.0",
+    "source": "Wikimedia Commons（CC 授权）"
+  },
+  "shajian": {
+    "name": "沙尖",
+    "sci": "Sillago sihama",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/shajian.png",
+    "credit": "robert_taylor · CC BY 4.0",
+    "source": "Wikimedia Commons（CC 授权）"
+  },
+  "youyu": {
+    "name": "鱿鱼",
+    "sci": "Todarodes pacificus",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/youyu.png",
+    "credit": "Wikimedia Commons · CC BY-SA 3.0",
+    "source": "Wikimedia Commons（CC 授权）"
+  },
+  "zhangyu": {
+    "name": "章鱼",
+    "sci": "Octopus vulgaris",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/zhangyu.png",
+    "credit": "Diego Delso · CC BY-SA 4.0",
+    "source": "Wikimedia Commons（CC 授权）"
+  },
+  "dahuangyu": {
+    "name": "大黄鱼",
+    "sci": "Larimichthys crocea",
+    "status": "ok",
+    "updated": "2026-11-30",
+    "canonical": "阿汐有渔/01_设计/资产/fish/canonical/dahuangyu.png",
+    "credit": "TonyT / iNaturalist · CC BY 4.0",
+    "source": "iNaturalist（CC BY 4.0）",
+    "note": "水深 10–60m"
+  }
+}

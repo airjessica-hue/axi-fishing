@@ -1,0 +1,74 @@
+[
+  {
+    "id": "region.banya.liaoning",
+    "region": "辽宁·大连",
+    "aliases": ["鲅鱼", "燕鲅"],
+    "methods": ["船钓串钩+夜光铁板", "船钓小胖子", "岸投小铁板"],
+    "weights": ["船钓 80–300g", "岸投 15–20g"],
+    "line": ["PE 1.0–1.2 + 4–8号碳前导", "船钓 3号PE"],
+    "season": "7月底–8月初，天亮/傍晚起排子",
+    "sources": [{"title": "小红书·大连鲅鱼季", "url": "https://www.xiaohongshu.com/discovery/item/68c3b33e000000001d023798", "type": "钓友"}],
+    "confidence": "medium",
+    "status": "draft"
+  },
+  {
+    "id": "region.banya.shandong",
+    "region": "山东·青岛/烟台",
+    "aliases": ["鲅鱼"],
+    "methods": ["船钓快抽铁板", "岸投铁板/小米诺", "串钩放流"],
+    "weights": ["船钓 60–100g", "岸投 20–40g", "串钩铅 150–200g"],
+    "line": ["2.0–2.4m 硬调竿 + PE + 碳前导"],
+    "season": "4月底–7月底大鲅鱼；秋汛 9–10月（待核）",
+    "sources": [{"title": "青岛晚报·鲅道的海钓", "url": "https://k.sina.com.cn/article_7517400647_1c0126e4705903gv2b.html", "type": "媒体"}],
+    "confidence": "medium",
+    "status": "draft"
+  },
+  {
+    "id": "region.banya.jiangsu",
+    "region": "江苏·连云港",
+    "aliases": ["马鲛鱼", "鲅鱼（本地混用）"],
+    "methods": ["船钓拖钓", "前三岛铁板/亮片"],
+    "weights": ["拖钓不挂铅", "铁板克重待核"],
+    "line": "待核",
+    "season": "5月初自日照北上，4–6月春汛",
+    "sources": [{"title": "小红书·连云港拖钓马鲛", "url": "https://www.xiaohongshu.com/discovery/item/68341a32000000002100bfac", "type": "钓友"}],
+    "confidence": "low",
+    "status": "draft"
+  },
+  {
+    "id": "region.banya.zhejiang",
+    "region": "浙江·舟山",
+    "aliases": ["马鲛", "蓝点马鲛"],
+    "methods": ["近岛慢摇/快抽铁板", "外海深场快抽"],
+    "weights": ["近岛 20–40g", "外海 130–180g"],
+    "line": ["4000XG 纺车 + PE1.2 + 8号碳前导", "外海钢丝防切"],
+    "season": "秋汛 7–10月",
+    "sources": [{"title": "海钓人网·舟山钓马鲛", "url": "https://haidiaoren.com/archiver/tid-17770.html", "type": "论坛"}],
+    "confidence": "medium",
+    "status": "draft"
+  },
+  {
+    "id": "region.banya.fujian",
+    "region": "福建·厦门/东山",
+    "aliases": ["马鲛"],
+    "methods": ["岸投飘落铁板+串钩", "外海船钓铁板"],
+    "weights": ["岸投 20g", "东山外海 120g（待核）"],
+    "line": ["东山 4号PE/4000 或 5号PE/8000，20号前导 + 10cm 防切"],
+    "season": "厦门 7–8月最密",
+    "sources": [{"title": "小红书·厦门路亚马鲛", "url": "https://www.xiaohongshu.com/discovery/item/6a2426e2000000000702d8ab", "type": "钓友"}],
+    "confidence": "low",
+    "status": "draft"
+  },
+  {
+    "id": "region.banya.guangdong",
+    "region": "广东·珠海万山",
+    "aliases": ["马鲛", "康氏马鲛", "中华马鲛"],
+    "methods": ["船钓铁板", "沉水铅笔"],
+    "weights": ["60–100g"],
+    "line": ["2号PE + 8号碳前导 + 5000 纺车 + 轻铁竿"],
+    "season": "11月–次年春",
+    "sources": [{"title": "珠海特区报·万山海钓季", "url": "https://pub-static.hizh.cn/a/202512/01/AP692d7f2ce4b0a0fbdabc3b70.html", "type": "官方媒体"}],
+    "confidence": "medium",
+    "status": "draft"
+  }
+]

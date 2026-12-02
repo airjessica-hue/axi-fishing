@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿汐 · Garmin 2D 写生</title>
+<style>
+:root{--bg:#04121e;--ink:#eaf6ff;--ink2:#a9c2d4;--ink3:#6f8ba0;--tide:#2fd5ff;--line:rgba(150,220,255,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#0b3348,#04121e 60%);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+.kicker{font-size:10px;letter-spacing:.2em;color:var(--ink3);font-weight:800}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:13px;line-height:1.6}
+.note{font-size:9.5px;color:var(--ink3);line-height:1.6;margin-top:8px}
+.device{margin-top:16px;border-radius:18px;padding:10px 12px 12px;background:#202327;box-shadow:0 24px 50px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06)}
+.device .top{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px;color:#9aa6ad;font-size:9px;letter-spacing:.16em}
+.device .top b{color:#e4ecef;font-size:12px;letter-spacing:.2em}
+.screen{position:relative;border-radius:8px;overflow:hidden;border:2px solid #050708;background:#000}
+canvas{display:block;width:100%;height:auto;image-rendering:auto}
+.ref{margin-top:14px;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:8px}
+.ref img{width:150px;height:84px;object-fit:cover;border-radius:6px;flex:none}
+.ref div{font-size:10px;color:var(--ink3);line-height:1.7}
+.ctrl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+label{font-size:10px;color:var(--ink3);display:block;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--tide)}
+select{width:100%;background:#0a2233;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px;font-size:11px}
+.how{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.how div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:10.5px;color:var(--ink2);line-height:1.7}
+.how b{color:var(--ink)}
+@media(max-width:720px){.ctrl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">AXI · GARMIN 2D STUDY</div>
+  <h1>Garmin 2D 写生</h1>
+  <div class="sub">照真机 Garmin 屏重画：深蓝底、橙红硬底、细鱼拱、颗粒噪点。不是官方渲染。</div>
+
+  <div class="device">
+    <div class="top"><span>GARMIN</span><b>STRIKER</b><span>2D SONAR</span></div>
+    <div class="screen"><canvas id="cv" width="900" height="520"></canvas></div>
+  </div>
+
+  <div class="ref">
+    <img src="screens_v9/real_garmin_2d.jpg" alt="Garmin 真机">
+    <div><b>写生参考</b><br>真机：深蓝底、白字、橙红底、CHIRP 200kHz；鱼拱细、底部厚。</div>
+  </div>
+
+  <div class="ctrl">
+    <div><label>增益 <b id="gv">60</b></label><input id="gain" type="range" min="20" max="100" value="60"></div>
+    <div><label>量程</label><select id="range"><option value="20">0–20 m</option><option value="50" selected>0–50 m</option><option value="100">0–100 m</option></select></div>
+    <div><label>船速</label><select id="speed"><option value="1">正常</option><option value="0.6">慢</option><option value="1.6">快</option></select></div>
+    <div><label>情景</label><select id="scen"><option value="reef">礁石</option><option value="sand">沙底</option><option value="school">鱼群</option><option value="single">单鱼</option></select></div>
+  </div>
+
+  <div class="how">
+    <div><b>怎么看：</b>先看左边深度，再看橙色底线，最后找底线上方的细拱。拱越完整、越粗，鱼越近/越大。</div>
+    <div><b>调参：</b>增益以“底清晰、少量颗粒”为准；太高整屏雪花，太低漏鱼拱。量程先 Auto 再手动。</div>
+  </div>
+  <div class="note">合成写生稿：形/色/动效参考真机，不是 Garmin 官方软件。下一步加下扫/侧扫/3D。</div>
+</div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const W=cv.width,H=cv.height;
+let t=0,gain=60,range=50,speed=1,scen='reef';
+const FISH=[];
+for(let i=0;i<7;i++)FISH.push({p:i*.17,d:.18+ (i%4)*.06,s:.8+(i%3)*.3,sp:.7+(i%3)*.15});
+function bottom(x){
+ let d=range*(.58+Math.sin((x+t*18)*.004)*.05+Math.sin((x+t*18)*.011+1)*.02);
+ if(scen==='reef')d+=Math.sin((x+t*18)*.02)*range*.025+Math.sin((x+t*18)*.045)*range*.008+Math.sin((x+t*18)*.11)*range*.004;
+ if(scen==='sand')d+=Math.sin((x+t*18)*.003)*range*.01;
+ return d;
+}
+function yOf(d){return 24+d/range*(H-70);}
+let last=performance.now();
+function draw(now){
+ const dt=Math.min(50,now-last);last=now;t+=dt*.001*speed;
+ ctx.clearRect(0,0,W,H);
+ // water
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#102a9a');g.addColorStop(.45,'#0a1d6e');g.addColorStop(1,'#020619');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // surface
+ ctx.strokeStyle='rgba(180,230,255,.55)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,12);ctx.lineTo(W,12);ctx.stroke();
+ // depth grid
+ ctx.strokeStyle='rgba(160,210,255,.10)';ctx.lineWidth=1;ctx.fillStyle='rgba(180,220,255,.45)';ctx.font='10px ui-monospace,Menlo';
+ for(let d=10;d<range;d+=10){const y=yOf(d);ctx.beginPath();ctx.setLineDash([4,6]);ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();ctx.setLineDash([]);ctx.fillText(d+'m',8,y-3);}
+ // bottom path
+ ctx.beginPath();ctx.moveTo(0,yOf(bottom(0)));
+ for(let x=1;x<=W;x+=3)ctx.lineTo(x,yOf(bottom(x)));
+ ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle='#160a05';ctx.fill();
+ // bottom echo: glow band + bright top
+ ctx.save();ctx.lineCap='round';ctx.shadowColor='rgba(255,140,30,.85)';ctx.shadowBlur=7;
+ ctx.strokeStyle='rgba(255,120,20,.95)';ctx.lineWidth=16;
+ ctx.beginPath();ctx.moveTo(0,yOf(bottom(0)));for(let x=1;x<=W;x+=3)ctx.lineTo(x,yOf(bottom(x)));ctx.stroke();
+ ctx.shadowBlur=6;ctx.strokeStyle='rgba(255,190,70,.95)';ctx.lineWidth=8;ctx.stroke();ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,240,170,.95)';ctx.lineWidth=2.2;ctx.stroke();
+ ctx.restore();
+ // bottom texture
+ for(let i=0;i<2600;i++){const x=Math.random()*W;const y=yOf(bottom(x))+Math.random()*22;ctx.fillStyle=`rgba(255,${100+Math.random()*100},40,${.08+Math.random()*.18})`;ctx.fillRect(x,y,1.4,1.4);}
+ // sub-bottom
+ ctx.strokeStyle='rgba(255,150,60,.22)';ctx.lineWidth=7;ctx.beginPath();
+ for(let x=0;x<=W;x+=3){const y=yOf(bottom(x))+15+Math.sin(x*.05)*2;x?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+ // noise / grain
+ const n=Math.round((gain/100)*4200);
+ for(let i=0;i<n;i++){const x=Math.random()*W,y=Math.random()*H;if(y>yOf(bottom(x))-4)continue;ctx.fillStyle=`rgba(180,220,255,${.04+Math.random()*.12})`;ctx.fillRect(x,y,1,1);}
+ // bait / school
+ if(scen==='school'){const bx=W*.68+Math.sin(t*.4)*30,by=yOf(range*.24);for(let i=0;i<70;i++){ctx.fillStyle='rgba(180,235,255,.55)';ctx.fillRect(bx+Math.sin(i*12.7)*42,by+Math.cos(i*7.1)*20,1.4,1.4);}}
+ // fish arches
+ const count=scen==='single'?1:scen==='school'?7:scen==='sand'?2:5;
+ for(let i=0;i<count;i++){
+  const f=FISH[i%FISH.length];
+  const x=(W+120-((t*22*f.sp+i*140)%(W+240)));
+  const d=range*(f.d + (scen==='school'?.02*Math.sin(i):0));
+  const y=yOf(d);const w=18+f.s*10;
+  ctx.save();ctx.globalAlpha=.95;ctx.shadowColor='rgba(120,235,255,.8)';ctx.shadowBlur=7;
+  ctx.strokeStyle='rgba(220,250,255,.95)';ctx.lineWidth=1.6+f.s*.4;
+  ctx.beginPath();ctx.moveTo(x-w,y+w*.55);ctx.quadraticCurveTo(x,y-w*.75,x+w,y+w*.55);ctx.stroke();
+  ctx.globalAlpha=.32;ctx.lineWidth=4;ctx.stroke();
+  ctx.globalAlpha=.18;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x-w*1.15,y+w*.55);ctx.quadraticCurveTo(x-4,y-w*.6,x+w*1.15,y+w*.55);ctx.stroke();ctx.restore();
+ }
+ // HUD
+ ctx.fillStyle='rgba(235,248,255,.95)';ctx.font='700 34px ui-monospace,Menlo';ctx.fillText(bottom(W/2).toFixed(1),26,58);
+ ctx.font='12px ui-monospace,Menlo';ctx.fillText('m',26+ctx.measureText(bottom(W/2).toFixed(1)).width+8,58);
+ ctx.fillStyle='rgba(220,240,255,.7)';ctx.font='10px ui-monospace,Menlo';ctx.fillText('CHIRP 200kHz',W-140,30);
+ ctx.fillText('0',W-34,60);ctx.fillText(range+'',W-44,H-42);
+ requestAnimationFrame(draw);
+}
+document.getElementById('gain').oninput=e=>{gain=+e.target.value;document.getElementById('gv').textContent=gain;};
+document.getElementById('range').onchange=e=>range=+e.target.value;
+document.getElementById('speed').onchange=e=>speed=+e.target.value;
+document.getElementById('scen').onchange=e=>scen=e.target.value;
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

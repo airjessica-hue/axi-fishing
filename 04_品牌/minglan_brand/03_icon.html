@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1600px;height:1000px}
+  body{background:#05070D;color:#fff;overflow:hidden;
+    font-family:"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+    display:flex;align-items:center;justify-content:center;position:relative}
+  .glow{position:absolute;width:1000px;height:1000px;left:50%;top:48%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(56,189,248,.16) 0%,rgba(99,102,241,.10) 38%,transparent 70%);filter:blur(20px)}
+  .stage{position:relative;display:flex;align-items:center;gap:96px}
+  .col{display:flex;flex-direction:column;align-items:center;gap:26px}
+  .icon{width:340px;height:340px;filter:drop-shadow(0 40px 90px rgba(56,189,248,.28))}
+  .icon.small{width:200px;height:200px;filter:drop-shadow(0 24px 60px rgba(99,102,241,.30))}
+  .cap{font-family:"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.26em;color:#54648A}
+  .word{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:10px}
+  .zh{font-family:"Hiragino Sans GB","PingFang SC",sans-serif;font-weight:600;font-size:96px;line-height:1;letter-spacing:.14em}
+  .en{font-weight:300;font-size:20px;letter-spacing:.52em;color:#8FA6D8}
+  .label{position:absolute;left:64px;top:56px;font-family:"SF Mono",Menlo,monospace;font-size:12px;letter-spacing:.28em;color:#3E4B66}
+  .label b{color:#6B7FA6;font-weight:500}
+  .foot{position:absolute;left:64px;bottom:56px;font-family:"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.24em;color:#2F3B52}
+</style></head>
+<body>
+<div class="glow"></div>
+<div class="label">03 — <b>APP ICON</b> / DARK TILE + GRADIENT TILE</div>
+<div class="stage">
+  <div class="col">
+    <svg class="icon" viewBox="0 0 1024 1024" fill="none">
+      <defs>
+        <linearGradient id="m1" x1="236" y1="268" x2="788" y2="780" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#7DD3FC"/><stop offset=".5" stop-color="#38BDF8"/>
+          <stop offset=".8" stop-color="#6366F1"/><stop offset="1" stop-color="#A78BFA"/>
+        </linearGradient>
+        <linearGradient id="tile" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#101A33"/><stop offset="1" stop-color="#070B14"/>
+        </linearGradient>
+      </defs>
+      <rect width="1024" height="1024" rx="228" fill="url(#tile)"/>
+      <rect x="2" y="2" width="1020" height="1020" rx="226" stroke="#fff" stroke-opacity=".10" stroke-width="4"/>
+      <path d="M236 780 L236 268 C236 268 300 330 400 412 C460 460 500 492 512 502 C524 492 564 460 624 412 C724 330 788 268 788 268 L788 780"
+            stroke="url(#m1)" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="512" cy="502" r="20" fill="#EAF6FF"/>
+    </svg>
+    <div class="cap">PRIMARY / DARK</div>
+  </div>
+  <div class="col">
+    <svg class="icon small" viewBox="0 0 1024 1024" fill="none">
+      <defs>
+        <linearGradient id="g3" x1="120" y1="80" x2="904" y2="944" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#22D3EE"/><stop offset=".55" stop-color="#3B82F6"/><stop offset="1" stop-color="#6D28D9"/>
+        </linearGradient>
+        <linearGradient id="hl2" x1="512" y1="0" x2="512" y2="640" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="1024" height="1024" rx="228" fill="url(#g3)"/>
+      <rect width="1024" height="1024" rx="228" fill="url(#hl2)"/>
+      <path d="M236 780 L236 268 C236 268 300 330 400 412 C460 460 500 492 512 502 C524 492 564 460 624 412 C724 330 788 268 788 268 L788 780"
+            stroke="#FFFFFF" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="2" y="2" width="1020" height="1020" rx="226" stroke="#fff" stroke-opacity=".16" stroke-width="4"/>
+    </svg>
+    <div class="cap">SECONDARY / GRADIENT</div>
+  </div>
+  <div class="word">
+    <div class="zh">铭澜</div>
+    <div class="en">MINGLAN</div>
+  </div>
+</div>
+<div class="foot">北京铭澜科技有限公司 &nbsp;/&nbsp; MINGLAN TECHNOLOGY CO., LTD.</div>
+</body></html>

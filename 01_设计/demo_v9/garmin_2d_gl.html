@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿汐 · Garmin 2D 着色器写生</title>
+<style>
+:root{--ink:#eaf6ff;--ink2:#a9c2d4;--ink3:#6f8ba0;--tide:#2fd5ff;--line:rgba(150,220,255,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#0b3348,#04121e 60%);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+.kicker{font-size:10px;letter-spacing:.2em;color:var(--ink3);font-weight:800}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:13px;line-height:1.6}
+.device{margin-top:16px;border-radius:18px;padding:10px 12px 12px;background:#202327;box-shadow:0 24px 50px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06)}
+.device .top{display:flex;justify-content:space-between;padding:2px 4px 8px;color:#9aa6ad;font-size:9px;letter-spacing:.16em}
+.device .top b{color:#e4ecef;font-size:12px;letter-spacing:.2em}
+.screen{position:relative;border-radius:8px;overflow:hidden;border:2px solid #050708;background:#000}
+canvas{display:block;width:100%;height:auto}
+.hud{position:absolute;inset:0;pointer-events:none;padding:14px 18px;display:flex;justify-content:space-between;font-family:ui-monospace,Menlo;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.hud .big{font-size:40px;font-weight:900;color:#fff}
+.hud .small{font-size:10px;color:rgba(230,245,255,.8)}
+.menu{position:absolute;left:0;right:0;bottom:0;display:flex;gap:2px;padding:3px;background:rgba(2,8,20,.6);border-top:1px solid rgba(120,220,255,.18)}
+.menu span{flex:1;text-align:center;font-size:9px;color:rgba(220,240,255,.75);padding:3px}
+.ctrl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+label{font-size:10px;color:var(--ink3);display:block;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--tide)}
+select{width:100%;background:#0a2233;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px;font-size:11px}
+.note{font-size:9.5px;color:var(--ink3);line-height:1.6;margin-top:10px}
+@media(max-width:720px){.ctrl{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">AXI · GARMIN 2D GLSL</div>
+  <h1>Garmin 2D 着色器写生</h1>
+  <div class="sub">不是 Canvas 画线，是片元着色器算强度场：底回波、鱼拱、颗粒、TVG 都是逐像素。</div>
+  <div class="device">
+    <div class="top"><span>GARMIN</span><b>STRIKER</b><span>2D SONAR</span></div>
+    <div class="screen">
+      <canvas id="cv" width="900" height="520"></canvas>
+      <div class="hud"><div><div class="big" id="dep">32.0</div><div class="small">m · CHIRP 200kHz</div></div><div style="text-align:right"><div class="small" id="rng">0–50m</div><div class="small">GAIN <span id="gv">60</span></div></div></div>
+      <div class="menu"><span>SONAR</span><span>RANGE</span><span>GAIN</span><span>FREQ</span><span>MENU</span></div>
+    </div>
+  </div>
+  <div class="ctrl">
+    <div><label>增益</label><input id="gain" type="range" min="20" max="100" value="60"></div>
+    <div><label>量程</label><select id="range"><option value="20">0–20 m</option><option value="20" selected>0–20 m</option><option value="100">0–100 m</option></select></div>
+    <div><label>速度</label><select id="speed"><option value="1">正常</option><option value="0.6">慢</option><option value="1.6">快</option></select></div>
+    <div><label>底质</label><select id="bottom"><option value="rock">礁石</option><option value="sand">沙底</option></select></div>
+  </div>
+  <div class="note">GLSL 强度场：底回波/次底/鱼拱/颗粒/TVG。仍是写生，不是 Garmin 官方渲染。</div>
+</div>
+<script>
+const cv=document.getElementById('cv');const gl=cv.getContext('webgl',{antialias:false});
+if(!gl){document.body.insertAdjacentHTML('beforeend','<p style="color:#ff6b6b">WebGL 不可用</p>');}
+const vs=`attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+const fs=`precision highp float;
+uniform vec2 u_res;uniform float u_time,u_gain,u_range,u_bottom;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=hash(i),b=hash(i+vec2(1,0)),c=hash(i+vec2(0,1)),d=hash(i+vec2(1,1));return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p*=2.03;a*=.5;}return v;}
+float bottom(float x){float b=u_range*(.54+sin(x*.010)*.035+sin(x*.028+1.2)*.018)+x*u_range*.0008;b+=sin(x*.09)*u_range*.004;if(u_bottom>.5)b+=sin(x*.05)*u_range*.012;return b;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/u_res.xy;
+ float depth=(1.-uv.y)*u_range;
+ float x=uv.x*60.;
+ float bd=bottom(x+u_time*6.);
+ float thick=u_range*.06+fbm(vec2(x*.4,u_time*.1))*u_range*.03;
+ float bottomE=exp(-pow((depth-bd)/thick,2.));
+ float sub=.22*exp(-pow((depth-bd-thick*2.)/(thick*1.8),2.));
+ float v=bottomE+sub;
+ v+=smoothstep(.96,1.,uv.y)*.15*noise(vec2(uv.x*80.,u_time*2.));
+ for(int i=0;i<7;i++){
+  float fi=float(i);
+  float xc=fract(fi*.173+u_time*.035)*1.4-.2;
+  float u=(uv.x-xc)*24.;
+  if(abs(u)<1.5){
+   float fd=bd-(1.0+fi*.35)+u*u*u_range*.018;
+   float fw=u_range*.012+fi*u_range*.002;
+   float fish=exp(-pow((depth-fd)/fw,2.))*exp(-u*u*1.4);
+   v+=fish*.8;
+  }
+ }
+ float cloud=exp(-pow((uv.x-.68)/.12,2.))*exp(-pow((depth-u_range*.22)/(u_range*.05),2.));
+ v+=cloud*.2*noise(vec2(uv.x*90.,depth*3.));
+ float g=(hash(gl_FragCoord.xy+u_time)-.5)*(.04+u_gain/100.*.12);
+ v=(v*(u_gain/60.))*exp(-depth/u_range*.15)+g;
+ v=clamp(v,0.,1.);
+ vec3 c=mix(vec3(.03,.09,.32),vec3(.12,.35,.9),smoothstep(0.,.35,v));
+ c=mix(c,vec3(.12,.45,.95),smoothstep(.3,.55,v));
+ c=mix(c,vec3(.82,.92,1.),smoothstep(.55,.8,v));
+ c=mix(c,vec3(1.,.72,.16),smoothstep(.82,.94,v));
+ c=mix(c,vec3(1.,.28,.06),smoothstep(.94,1.,v));
+ if(depth>bd)c=mix(c,vec3(.03,.015,.005),.85);
+ c*=1.-.12*smoothstep(.6,1.2,length(uv-.5)*2.);
+ c*=0.97+0.03*sin(gl_FragCoord.y*3.14159);
+ gl_FragColor=vec4(c,1.);
+}`;
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s;}
+const prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const a=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+const U={res:gl.getUniformLocation(prog,'u_res'),time:gl.getUniformLocation(prog,'u_time'),gain:gl.getUniformLocation(prog,'u_gain'),range:gl.getUniformLocation(prog,'u_range'),bottom:gl.getUniformLocation(prog,'u_bottom')};
+let t=0,gain=60,range=20,speed=1,bottom=1,last=performance.now();
+function loop(now){const dt=Math.min(50,now-last);last=now;t+=dt*.001*speed;
+ gl.viewport(0,0,cv.width,cv.height);
+ gl.uniform2f(U.res,cv.width,cv.height);gl.uniform1f(U.time,t);gl.uniform1f(U.gain,gain);gl.uniform1f(U.range,range);gl.uniform1f(U.bottom,bottom);
+ gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ document.getElementById('gv').textContent=gain;document.getElementById('rng').textContent='0–'+range+'m';
+ document.getElementById('dep').textContent=(range*.54).toFixed(1);
+ requestAnimationFrame(loop);}
+document.getElementById('gain').oninput=e=>gain=+e.target.value;
+document.getElementById('range').onchange=e=>range=+e.target.value;
+document.getElementById('speed').onchange=e=>speed=+e.target.value;
+document.getElementById('bottom').onchange=e=>bottom=e.target.value==='rock'?1:0;
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

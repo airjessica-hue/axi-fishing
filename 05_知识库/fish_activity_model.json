@@ -1,0 +1,201 @@
+{
+  "version": "0.1",
+  "definition": "0-100 fish activity suitability index, NOT catch probability",
+  "weights": {
+    "sea": {
+      "temp": 0.35,
+      "do": 0.25,
+      "light": 0.15,
+      "tide": 0.15,
+      "pressure": 0.1
+    },
+    "fresh": {
+      "temp": 0.42,
+      "do": 0.3,
+      "light": 0.18,
+      "pressure": 0.1
+    }
+  },
+  "factors": {
+    "temp": {
+      "confidence": "high",
+      "source": "species-specific lab growth/preference studies"
+    },
+    "do": {
+      "confidence": "medium",
+      "source": "cod hypoxia: feeding reduced <70% sat, lethal <20% sat (ScienceDirect S0025326X08001963)"
+    },
+    "light": {
+      "confidence": "medium",
+      "source": "salmon feeding efficiency vs light (BES 1997); grouper diel self-feeding (JSTAGE)"
+    },
+    "tide": {
+      "confidence": "medium-low",
+      "source": "yellowfin tuna lunar/tide/SSH catchability (ScienceDirect S235248552600407X)"
+    },
+    "pressure": {
+      "confidence": "low",
+      "source": "yellow perch barometric pressure study (Bemidji State 2014); largemouth bass thesis (UNL)"
+    }
+  },
+  "species": {
+    "black_seabream": {
+      "name": "黑鲷",
+      "water": "sea",
+      "temp": {
+        "opt": [
+          24,
+          29
+        ],
+        "min": 10,
+        "max": 33
+      },
+      "tide": 0.8,
+      "source": "KCI ART003235654: max growth 29C, lowest energy cost 26C"
+    },
+    "large_yellow_croaker": {
+      "name": "大黄鱼",
+      "water": "sea",
+      "temp": {
+        "opt": [
+          18,
+          22
+        ],
+        "min": 8,
+        "max": 30
+      },
+      "tide": 0.7,
+      "source": "ScienceDirect S0044848625008531; bimodal 12.5-13.5 / 18.4-22 (S2351989425003324)"
+    },
+    "chinese_seabass": {
+      "name": "海鲈",
+      "water": "sea",
+      "temp": {
+        "opt": [
+          18,
+          24
+        ],
+        "min": 8,
+        "max": 30
+      },
+      "tide": 0.6,
+      "source": "ScienceDirect S0013935125004025: growth best at 21C vs 14/28C"
+    },
+    "grouper": {
+      "name": "石斑",
+      "water": "sea",
+      "temp": {
+        "opt": [
+          22,
+          28
+        ],
+        "min": 14,
+        "max": 32
+      },
+      "tide": 0.5,
+      "source": "JSTAGE grouper diel self-feeding rhythm (62_13)"
+    },
+    "largemouth_bass": {
+      "name": "大口黑鲈",
+      "water": "fresh",
+      "temp": {
+        "opt": [
+          24,
+          28
+        ],
+        "min": 10,
+        "max": 32
+      },
+      "tide": 0,
+      "source": "AGRIS 2007 temperature preference and oxygen consumption"
+    },
+    "crucian_carp": {
+      "name": "鲫鱼",
+      "water": "fresh",
+      "temp": {
+        "opt": [
+          18,
+          26
+        ],
+        "min": 2,
+        "max": 38
+      },
+      "tide": 0,
+      "source": "Smithsonian NEMESIS: tolerates up to 41C"
+    },
+    "zacco": {
+      "name": "马口",
+      "water": "fresh",
+      "temp": {
+        "opt": [
+          18,
+          24
+        ],
+        "min": 5,
+        "max": 30
+      },
+      "tide": 0,
+      "source": "KCI ART002777881: HSI for water temperature/DO/BOD"
+    },
+    "grass_carp": {
+      "name": "草鱼",
+      "water": "fresh",
+      "temp": {
+        "opt": [
+          22,
+          28
+        ],
+        "min": 10,
+        "max": 34
+      },
+      "tide": 0,
+      "source": "FishBase/FAO (待核)",
+      "confidence": "low"
+    },
+    "common_carp": {
+      "name": "鲤鱼",
+      "water": "fresh",
+      "temp": {
+        "opt": [
+          20,
+          28
+        ],
+        "min": 4,
+        "max": 35
+      },
+      "tide": 0,
+      "source": "FishBase/FAO (待核)",
+      "confidence": "low"
+    },
+    "silver_carp": {
+      "name": "鲢鳙",
+      "water": "fresh",
+      "temp": {
+        "opt": [
+          24,
+          30
+        ],
+        "min": 10,
+        "max": 35
+      },
+      "tide": 0,
+      "source": "FishBase/FAO (待核)",
+      "confidence": "low"
+    },
+    "catfish": {
+      "name": "鲶鱼",
+      "water": "fresh",
+      "temp": {
+        "opt": [
+          23,
+          28
+        ],
+        "min": 0,
+        "max": 35
+      },
+      "tide": 0,
+      "source": "科普中国：生存0-35C，最适23-28C；华南师大：鱼苗20-23时摄食最强",
+      "confidence": "medium"
+    }
+  }
+}

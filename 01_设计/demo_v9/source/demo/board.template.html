@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿汐有渔 · UI 设计标准 v3「汐光 Tidelight」</title>
+<style>/*__CSS__*/
+body{display:block;padding:0;overflow-x:hidden}
+.bd{max-width:1180px;margin:0 auto;padding:48px 32px 100px}
+.hero{display:flex;gap:28px;align-items:center;padding:28px;border-radius:32px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 90% 0,rgba(47,213,255,.25),transparent 70%),radial-gradient(500px 300px at 0 100%,rgba(155,140,255,.18),transparent 70%)}
+.hero .orb{width:120px;height:120px}.hero .orb:before{inset:-6px}
+.hero h1{font-size:40px;margin:0;font-weight:900;letter-spacing:-.02em}
+.hero p{margin:6px 0 0;color:var(--ink-2);font-size:15px}
+h2{font-size:22px;margin:48px 0 6px;font-weight:900;display:flex;gap:10px;align-items:baseline}
+h2 small{font-size:13px;color:var(--ink-3);font-weight:600}
+.lead{color:var(--ink-2);font-size:13.5px;line-height:1.7;margin:0 0 16px;max-width:880px}
+.g{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g6{grid-template-columns:repeat(6,1fr)}.g8{grid-template-columns:repeat(8,1fr)}
+.sw{border-radius:20px;overflow:hidden;border:1px solid var(--glass-line);background:var(--abyss-1)}
+.sw .c{height:84px}.sw .t{padding:10px 12px;font-size:12px;line-height:1.5}.sw .t b{display:block;font-size:13px}.sw code{color:var(--ink-3);font-size:11px}
+.pr{padding:18px;border-radius:22px}.pr b{font-size:15px;display:block;margin-bottom:4px}.pr span{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.ic-cell{border-radius:16px;padding:14px 6px;text-align:center;font-size:10.5px;color:var(--ink-3);background:rgba(255,255,255,.03);border:1px solid var(--glass-line)}
+.ic-cell svg{width:26px;height:26px;color:var(--ink);margin-bottom:6px}
+.demo{border-radius:24px;padding:22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.lab{font-size:11px;color:var(--ink-3);margin-top:8px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:10px;border-bottom:1px solid var(--glass-line);text-align:left;vertical-align:top}th{color:var(--ink-3);font-weight:700;font-size:11.5px}
+.tg{position:fixed;right:20px;top:20px;z-index:10}
+</style></head><body>
+<button class="btn sm ghost tg glass" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='day'?'':'day'">切换 深海 / 户外强光</button>
+<div class="bd" id="bd"></div>
+<script>/*__ASSETS__*/</script><script>/*__ICONS__*/</script><script>/*__WXR__*/</script>
+<script>
+const $=s=>document.querySelector(s);
+const sw=(n,v,t,code)=>`<div class="sw"><div class="c" style="background:${v}"></div><div class="t"><b>${n}</b>${t}<br><code>${code}</code></div></div>`;
+const pin=(st,g,flag='')=>`<div class="pin ${st}"><div class="head">${ic(g)}</div><div class="tail"></div>${flag}</div>`;
+const RAMPS=window.RAMPS_BOARD;
+$('#bd').innerHTML=`
+<div class="hero glass"><div class="orb"><img src="${AXI_IMG.axi}"></div><div style="position:relative"><div class="ai-tag" style="font-size:12px">DESIGN SYSTEM v3 · 2026-11</div><h1>汐光 Tidelight</h1><p>阿汐有渔 · 下一代 AI 钓鱼助手的视觉与交互标准<br>深海暗场 · 液态玻璃 · 生物荧光数据色 · 钓鱼语义图形</p></div></div>
+
+<h2>01 设计原则 <small>每一屏都要过这 5 条</small></h2>
+<div class="g g5">${[['水情优先','地图、风浪、鱼口是主角，UI 是透明的玻璃，永远让位于数据'],['一眼能钓','颜色只表达“能不能钓”，3 秒看懂；不用“置信度 0.7”这种机器话'],['诚实不确定','存疑就标存疑、打架就并排摆出来；不给假结论'],['零打字','钓位上手是湿的、戴手套的：主路径全部点选，大按钮 ≥ 48px'],['阿汐在场','AI 不是一个 Tab，是遍布每屏的简报条、解读卡和播报']].map(([a,b])=>`<div class="pr glass"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+
+<h2>02 色彩 <small>品牌色取自 IP：鱼尾青 + 浮漂橙</small></h2>
+<p class="lead">从 v2 的“冷雾浅灰 Quiet-Luxury”升级为“深海暗场”：暗底让风场、色带和荧光钓点有发光感（Windy / Apple Weather / Flighty 都是暗场叙事），同时保留 IP 的青与橙作为唯一品牌色。户外强光下切换为同 token 的高对比日间映射。</p>
+<div class="g g6">${sw('深渊 0','var(--abyss-0)','画布','--abyss-0 #02060E')}${sw('深渊 1','var(--abyss-1)','地图底/页面','--abyss-1 #050C18')}${sw('深渊 2','var(--abyss-2)','卡片','--abyss-2 #0A1626')}${sw('玻璃','var(--glass)','浮层 blur 22','--glass')}${sw('主文字','var(--ink)','对比 ≥ 15:1','--ink #EAF6FF')}${sw('次文字','var(--ink-2)','说明/单位','--ink-2 #A9BED2')}</div>
+<div class="g g6" style="margin-top:12px">${sw('汐光青','var(--tide)','主品牌 / 选中 / 水文','--tide #2FD5FF')}${sw('潟湖绿','var(--lagoon)','渐变搭档','--lagoon #3DF2D0')}${sw('浮漂橙','var(--coral)','行动 / 旺口 / 播报','--coral #FF7A3D')}${sw('AI 极光','var(--g-aurora)','仅用于 AI 产出','--g-aurora')}${sw('汐光渐变','var(--g-tide)','主按钮','--g-tide')}${sw('悬赏金','var(--g-gold)','仅用于悬赏/积分','--g-gold')}</div>
+<h3 style="margin:22px 0 8px;font-size:15px">钓点语义色 · 地图专用，不得挪作装饰</h3>
+<div class="g g5">${[['official','官方可钓','#3BE8A0','有官方公告 / 划定'],['community','钓友常钓','#2FD5FF','钓友实践，无官方背书'],['doubt','位置存疑','#B49BFF','离水远 / 数据冲突（虚线）'],['closed','禁渔期中','#FFB547','本月在禁渔月份'],['ban','禁钓红线','#FF4D6D','水源地/保护区（斜纹）']].map(([k,n,c,t])=>sw(n,`var(--s-${k})`,t,'--s-'+k+' '+c)).join('')}</div>
+
+<h2>03 字体与数字</h2>
+<div class="g g3"><div class="pr glass"><div style="font-size:34px;font-weight:900;letter-spacing:-.02em">渔圈 34/900</div><span>页面大标题（Tab 首屏）</span><div style="font-size:20px;font-weight:800;margin-top:10px">钓点名 20/800</div><div style="font-size:14px;font-weight:700;margin-top:6px">卡片标题 14/700</div><div style="font-size:12.5px;color:var(--ink-2);margin-top:6px">正文说明 12.5/500 · 行高 1.6</div><div style="font-size:10.5px;color:var(--ink-3);margin-top:6px">注脚 10.5/600</div></div>
+<div class="pr glass"><div class="num" style="font-size:56px;font-weight:900;line-height:1">1029<small style="font-size:16px;color:var(--ink-2)"> hPa</small></div><span>数值一律 SF Pro Display / DIN，<b>tabular-nums</b> 等宽，单位降一级、灰一级</span><div class="num" style="font-size:26px;font-weight:800;margin-top:10px">06:42 · 3.8 m/s · 1.4 m</div></div>
+<div class="pr glass"><b>字体栈</b><span>-apple-system, "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "MiSans"<br><br><b style="display:inline;font-size:12.5px">文案口吻</b>：钓友话，不是系统话。<br>“鱼口有口但不爆” ✓ “鱼类活跃度指数 0.62” ✗<br>“说法打架” ✓ “数据存在冲突” ✗<br>“别下竿” ✓ “该区域禁止垂钓活动” ✗</span></div></div>
+
+<h2>04 图标 <small>24 网格 · 1.75 描边 · 圆角端点 · 零 Emoji</small></h2>
+<p class="lead">在 v2 线性图标基础上新增 <b>钓鱼语义图形</b>：浮漂（台钓）、米诺（路亚）、抛投、船钓、铁板、矶钓、筏钓、黑坑；以及天气 6 维、悬赏六边形、守塘人皇冠。选中态 = 图标染汐光青 + 12px 圆角浅底。</p>
+<div class="g g8">${Object.keys(ICONS).map(k=>`<div class="ic-cell">${ic(k)}<br>${k}</div>`).join('')}</div>
+
+<h2>05 地图符号 <small>颜色 = 能不能钓 · 图形 = 怎么钓 · 角标 = 值不值得去</small></h2>
+<div class="demo glass">${[['official','bobber'],['community','lure'],['doubt','cast'],['closed','boat'],['ban','ban']].map(([s,g])=>`<div>${pin(s,g)}<div class="lab">${{official:'官方可钓',community:'钓友常钓',doubt:'位置存疑',closed:'禁渔期中',ban:'禁钓红线'}[s]}</div></div>`).join('')}
+<div style="width:1px;height:60px;background:var(--glass-line)"></div>
+<div>${pin('community','bobber','<span class="flag hot">旺</span>')}<div class="lab">当季旺口</div></div><div>${pin('closed','lure','<span class="flag lock">禁</span>')}<div class="lab">禁渔月</div></div><div>${pin('doubt','cast','<span class="flag bounty">+20</span>')}<div class="lab">悬赏</div></div>
+<div style="width:1px;height:60px;background:var(--glass-line)"></div>
+<div><div class="shoal"><div class="ring" style="background:conic-gradient(#3BE8A0 0 80deg,#2FD5FF 80deg 250deg,#B49BFF 250deg 310deg,#FF4D6D 310deg)"></div><div class="core"><div style="text-align:center;line-height:1.05">42<small>钓位</small></div></div><span class="bt">3悬</span></div><div class="lab">鱼群气泡（聚合）</div></div>
+<div><div class="bounty"><div class="hex">悬赏<small>+60</small></div></div><div class="lab">区域悬赏</div></div>
+<div><svg width="90" height="70"><defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="rgba(255,77,109,.1)"/><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,77,109,.55)" stroke-width="3"/></pattern></defs><circle cx="45" cy="35" r="30" fill="url(#h)" stroke="#FF4D6D" stroke-width="2"/></svg><div class="lab">禁钓区（斜纹面）</div></div>
+<div><svg width="90" height="70"><circle cx="45" cy="35" r="26" fill="rgba(59,232,160,.16)" stroke="#3BE8A0" stroke-width="1.6"/><circle cx="45" cy="35" r="31" fill="none" stroke="#FFD166" stroke-width="2" stroke-dasharray="6 6" class="zone-conflict"/><circle cx="45" cy="35" r="3" fill="#fff"/></svg><div class="lab">可钓区 + 说法打架环</div></div></div>
+<table class="glass" style="margin-top:12px;border-radius:20px;overflow:hidden"><tr><th>数据字段</th><th>判定</th><th>地图表达</th><th>卡片文案</th><th>CTA</th></tr>
+<tr><td>compliance=official_allowed</td><td>官方可钓</td><td>绿环实心头</td><td>官方可钓 · 放心去</td><td>导航去钓</td></tr>
+<tr><td>compliance=community_practiced</td><td>钓友常钓</td><td>青环实心头</td><td>很多人在钓，但没有官方背书</td><td>导航 + 我到过这里</td></tr>
+<tr><td>C4 任务 / 离水 &gt; 800m / 6km 无水</td><td>位置存疑</td><td>紫色虚线环</td><td>卫星核查：xx · 欢迎纠错</td><td>悬赏作证</td></tr>
+<tr><td>当前月 ∈ banned_months</td><td>禁渔期中</td><td>琥珀环 + “禁”角标</td><td>本月在禁渔期（x 月）</td><td>看公告</td></tr>
+<tr><td>compliance=banned_redline</td><td>禁钓红线</td><td>红环斜纹 + 禁止符</td><td>禁钓红线 · 别下竿</td><td><b>不提供导航</b></td></tr>
+<tr><td>conflicts.state=open</td><td>说法打架</td><td>金色流动虚线环 + 六边形</td><td>说法打架 · 还没有结论</td><td>去现场作证 ×2</td></tr></table>
+
+<h2>06 组件</h2>
+<div class="g g3">
+<div class="demo glass" style="flex-direction:column;align-items:stretch"><button class="btn pri">${ic('nav','s18')}导航去钓</button><button class="btn coral">${ic('speaker','s18')}阿汐播报</button><button class="btn gold">${ic('bounty','s18')}去现场作证 +60</button><button class="btn ghost">${ic('hash','s18')}进入频道</button><div class="lab">按钮 · 高 48 · 圆角 16 · 主次金三级</div></div>
+<div class="demo glass" style="flex-direction:column;align-items:flex-start"><div class="row wrap"><span class="badge official">${ic('shield','s14')}官方可钓</span><span class="badge community">${ic('users','s14')}钓友常钓</span><span class="badge doubt">${ic('scan','s14')}位置存疑</span><span class="badge closed">${ic('lock','s14')}禁渔期中</span><span class="badge ban">${ic('ban','s14')}禁钓红线</span><span class="badge gold">+60×首证</span><span class="badge ai">AI 循证</span></div>
+<div class="row wrap"><button class="chip glass on">全部</button><button class="chip glass">${ic('bobber','s14')}台钓</button><button class="chip glass">${ic('lure','s14')}路亚</button><button class="chip glass gold on">${ic('bounty','s14')}悬赏</button></div>
+<div class="fishrate">${[1,2,3,4,5].map(i=>`<span class="${i<=4?'on':'off'}">${ic('fish','s16')}</span>`).join('')}<b style="margin-left:6px">好口</b></div><div class="lab">徽章 · 筛选胶囊 · 鱼口评分（5 条鱼）</div></div>
+<div class="demo glass" style="flex-direction:column;align-items:stretch"><div class="months">${Array.from({length:12},(_,i)=>`<i class="${[3,4,5,6].includes(i+1)?'bn':[9,10,11].includes(i+1)?'pk':''} ${i===10?'now':''}">${i+1}</i>`).join('')}</div>
+<div class="meter"><i style="width:62%"></i></div><button class="ans sel"><span class="ai" style="background:rgba(255,255,255,.06)">${ic('check','s18')}</span><span>钓友说的对<small>我在现场看到的</small></span></button><div class="lab">全年鱼情条 · 可信度刻度 · 零打字大按钮（62px）</div></div></div>
+<div class="g g3" style="margin-top:12px"><div class="pk"><b style="color:var(--s-bounty)">说法打架 · 还没有结论</b><div class="pk-side" style="margin-top:10px"><div class="s"><div class="who">官方说</div>北半湖是禁钓区</div><div class="vs">VS</div><div class="s"><div class="who">小红书说</div>推荐去马鞍山码头钓</div></div><div class="pk-bar"><div class="a" style="width:64%"></div><div class="b" style="width:36%"></div></div><div class="lab">冲突对决卡：并排呈现、不合并、允许没有结论</div></div>
+<div class="brief glass-strong" style="position:relative;left:0;right:0;bottom:0"><div class="orb"><img src="${AXI_IMG.axi}"></div><div class="t"><span class="ai-tag">阿汐 · 武汉</span><br><b>13 个能去</b> · 2 处红线别碰。<span class="g">附近 3 个悬赏</span></div></div>
+<div class="alert gold">${ic('bounty','s24')}<div><b>悬赏令 · 头号悬赏 +60</b><br>汉江长江交汇·南岸嘴：钓友说能钓，高德标暂停开放</div></div></div>
+
+<h2>07 看天色带 <small>Windy 同构的连续色带，按钓鱼阈值校准</small></h2>
+<div class="g g3">${Object.entries(RAMPS).map(([k,r])=>`<div class="pr glass"><b>${{wind:'风速 m/s',temp:'气温 °C',pres:'气压 hPa + 等压线',wave:'浪高 m',rain:'降水 mm/h',fish:'鱼口指数（阿汐独有）'}[k]}</b><div style="height:14px;border-radius:7px;margin:10px 0 6px;background:linear-gradient(90deg,${r.map(([v,c])=>`${c} ${((v-r[0][0])/(r[r.length-1][0]-r[0][0])*100).toFixed(1)}%`).join(',')})"></div><div class="row" style="justify-content:space-between;font-size:11px;color:var(--ink-3)">${r.filter((_,i)=>i%2===0||i===r.length-1).map(([v])=>`<span class="num">${v}</span>`).join('')}</div></div>`).join('')}</div>
+
+<h2>08 形、光、动 <small>圆角 · 玻璃 · 发光 · 动效</small></h2>
+<table class="glass" style="border-radius:20px;overflow:hidden"><tr><th>Token</th><th>值</th><th>用途</th></tr>
+<tr><td>--r-sm / md / lg / xl / pill</td><td>12 / 16 / 22 / 28 / 999</td><td>胶囊、卡片、浮层、抽屉、TabBar</td></tr>
+<tr><td>--blur</td><td>saturate(160%) blur(22px)</td><td>所有地图浮层（液态玻璃）；顶部 1px 内高光 rgba(255,255,255,.07)</td></tr>
+<tr><td>glow</td><td>0 0 12px 语义色 55%</td><td>只给“数据”发光（钓点、风场、AI 球），UI 容器不发光</td></tr>
+<tr><td>--ease</td><td>cubic-bezier(.22,1,.36,1)</td><td>抽屉、视图切换（350–450ms）</td></tr>
+<tr><td>--spring</td><td>cubic-bezier(.34,1.56,.64,1)</td><td>钓点选中放大 1.28、积分弹出</td></tr>
+<tr><td>AI 球</td><td>conic 极光环 4s 匀速旋转</td><td>阿汐在线/思考的唯一标识；播报时加速</td></tr>
+<tr><td>悬赏</td><td>1.8s 涟漪 ping；冲突环 1.2s 流动虚线</td><td>只用于“需要你”的地方，P2 任务不加动效</td></tr></table>
+<p class="lead" style="margin-top:16px">右上角按钮可切换「户外强光模式」：同一套 token 的日间映射，地图改用原色高德底图。</p>`;
+</script></body></html>

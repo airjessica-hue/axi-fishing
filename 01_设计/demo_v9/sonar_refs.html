@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿汐 · 真机鱼探图库</title>
+<style>
+:root{--ink:#eaf6ff;--ink2:#a9c2d4;--ink3:#6f8ba0;--tide:#2fd5ff;--line:rgba(150,220,255,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#0b3348,#04121e 60%);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 60px}
+.kicker{font-size:10px;letter-spacing:.2em;color:var(--ink3);font-weight:800}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.card{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.shot{background:#020a12;height:250px;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.shot img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.body{padding:11px}
+.b{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800}
+.b span{font-size:8.5px;color:var(--tide);border:1px solid rgba(47,213,255,.3);border-radius:999px;padding:2px 7px;font-weight:600}
+.meta{font-size:9px;color:var(--ink3);margin-top:3px}
+.look{font-size:10px;color:var(--ink2);line-height:1.6;margin-top:7px}
+.src{font-size:8px;color:var(--ink3);margin-top:7px;border-top:1px solid var(--line);padding-top:6px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.shot{height:220px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">AXI · REAL SONAR LIBRARY</div>
+  <h1>真机鱼探图库</h1>
+  <div class="sub">全部是真实设备/真实声纳图，不是我们画的。每张标“看什么”和来源。</div>
+  <div class="grid">
+    <div class="card"><div class="shot"><img src="screens_v9/real_garmin_2d.jpg"></div><div class="body"><div class="b">Garmin 2D<span>2D · 10.8m</span></div><div class="meta">STRIKER / CHIRP 200kHz</div><div class="look">看：深蓝底、橙红硬底、贴底鱼讯。先认深度，再找底线上方的亮点。</div><div class="src">B站 BV1ik4y1m7w4 截帧 · 版权归原作者 · 内部教学</div></div></div>
+    <div class="card"><div class="shot"><img src="screens_v9/real_lowrance_2d.jpg"></div><div class="body"><div class="b">Lowrance 2D<span>2D · 0–30m</span></div><div class="meta">HOOK2 / 白底高对比</div><div class="look">看：大拱形鱼讯、黄色硬底。白底容易过曝，灵敏度别拉满。</div><div class="src">Lowrance HOOK2 公开视频缩略图 · 版权归原作者 · 内部教学</div></div></div>
+    <div class="card"><div class="shot"><img src="screens_v9/real_simrad_2d.jpg"></div><div class="body"><div class="b">Simrad 2D<span>2D + 分屏 · 59.5m</span></div><div class="meta">GO / 绿红强度、右栏数字</div><div class="look">看：深水鱼讯是小点、底回波绿带、右侧深度/温度。深水别等大拱。</div><div class="src">Simrad GO 公开视频缩略图 · 版权归原作者 · 内部教学</div></div></div>
+    <div class="card"><div class="shot"><img src="screens_v9/real_humminbird_2d.jpg"></div><div class="body"><div class="b">Humminbird 2D<span>2D · 红色调</span></div><div class="meta">HELIX / 实拍屏</div><div class="look">看：红/橙底回波、左侧深度数字。不同品牌色阶差异很大，别拿 Garmin 的蓝去套。</div><div class="src">Humminbird HELIX 公开视频截帧 · 版权归原作者 · 内部教学</div></div></div>
+    <div class="card"><div class="shot"><img src="screens_v9/real_structurescan_3d.jpg"></div><div class="body"><div class="b">StructureScan 3D<span>3D + 2D 分屏</span></div><div class="meta">Lowrance/Simrad · 21.4ft</div><div class="look">看：左侧白/蓝点云地形、右侧 2D/下扫。3D 看地形/航道壁，不判鱼种。</div><div class="src">Power & Motoryacht / Cpanbo 公开图 · 版权归原作者 · 内部教学</div></div></div>
+    <div class="card"><div class="shot"><img src="screens_v9/real_side_scan.jpg"></div><div class="body"><div class="b">侧扫 SideScan<span>侧扫 · 瀑布</span></div><div class="meta">左右条带 / 中央盲区</div><div class="look">看：亮边和阴影判断结构高度；中央黑带是船下盲区。鱼是白点，不是拱。</div><div class="src">CC BY 4.0 · ATSB / ABIS Chris Beerens, RAN · Wikimedia</div></div></div>
+    <div class="card"><div class="shot"><img src="screens_v9/real_echosounder_plos.png"></div><div class="body"><div class="b">科学声纳<span>鱼群 + 大鱼</span></div><div class="meta">红色强度图 · 10–50m</div><div class="look">看：云/球状鱼群、离散大鱼亮点。科学声纳色阶和休闲鱼探不同。</div><div class="src">CC BY 4.0 · Jan Sundberg · PLOS ONE 10.1371/journal.pone.0275978.g010</div></div></div>
+    <div class="card"><div class="shot"><img src="screens_v9/real_echogram_1972.jpg"></div><div class="body"><div class="b">1972 回波图<span>历史声纳 · 散射层</span></div><div class="meta">0–55m / 三个时段</div><div class="look">看：散射层昼夜迁移，不是鱼群；横轴时间、纵轴深度。</div><div class="src">No restrictions · California Fish and Game</div></div></div>
+  </div>
+  <div class="sub" style="margin-top:16px;font-size:11px">缺：Garmin LiveScope、Lowrance ActiveTarget、DownScan、Humminbird MEGA SI 的清晰真实屏，继续补。</div>
+</div>
+</body>
+</html>

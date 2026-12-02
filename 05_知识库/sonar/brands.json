@@ -1,0 +1,411 @@
+[
+  {
+    "id": "brand.garmin",
+    "brand": "Garmin",
+    "cn": "佳明",
+    "models": [
+      "STRIKER",
+      "ECHOMAP",
+      "GPSMAP"
+    ],
+    "ui": "按键/触屏两代；Sonar 页面 + 菜单",
+    "best_for": "淡水/近海/船钓，界面最直观",
+    "first": [
+      "装探头、供电，开机",
+      "Pages 选 Sonar",
+      "Range 先 Auto，再按水深手动",
+      "Gain 先 Auto，再 +/- 微调",
+      "200kHz 看细节，83kHz 搜得广",
+      "Scroll Speed 调快慢，标航点"
+    ],
+    "strengths": [
+      "界面简单",
+      "Navionics 海图",
+      "Quickdraw 自绘"
+    ],
+    "caveats": [
+      "STRIKER 与 ECHOMAP 菜单不同",
+      "探头安装角度影响大"
+    ],
+    "sources": [
+      {
+        "title": "Garmin STRIKER 官方手册",
+        "url": "https://www8.garmin.com/manuals/webhelp/striker/EN-US/GUID-F5E81E05-455D-4BD9-BAA7-CFC9FC6B0BE5.html",
+        "type": "官方手册"
+      }
+    ],
+    "confidence": "high",
+    "display_types": [
+      "2D",
+      "DownVü 下扫",
+      "SideVü 侧扫",
+      "LiveScope 实时前扫",
+      "Perspective 3D 视角"
+    ]
+  },
+  {
+    "id": "brand.lowrance",
+    "brand": "Lowrance",
+    "cn": "劳伦斯",
+    "models": [
+      "HOOK",
+      "Elite",
+      "HDS"
+    ],
+    "ui": "按键/触屏；Pages + Sonar 菜单",
+    "best_for": "船钓/海钓，DownScan/FishReveal 强",
+    "first": [
+      "Pages 选 Sonar",
+      "Auto Sensitivity 打开，再 +/- 偏移",
+      "Range 自动或手动",
+      "频率选 200/83/CHIRP",
+      "开 DownScan 对照结构",
+      "需要时开 FishReveal"
+    ],
+    "strengths": [
+      "DownScan 结构清楚",
+      "FishReveal",
+      "海图生态"
+    ],
+    "caveats": [
+      "HOOK 与 HDS 菜单差异大",
+      "自动灵敏度在浅水会偏亮"
+    ],
+    "sources": [
+      {
+        "title": "Lowrance HOOK2 操作手册（Auto Sensitivity）",
+        "url": "https://www.manualslib.com/manual/1370289/Lowrance-5-Hdi.html?page=51",
+        "type": "官方手册"
+      }
+    ],
+    "confidence": "high",
+    "display_types": [
+      "2D",
+      "DownScan 下扫",
+      "SideScan 侧扫",
+      "ActiveTarget 实时前扫",
+      "StructureScan 3D"
+    ]
+  },
+  {
+    "id": "brand.humminbird",
+    "brand": "Humminbird",
+    "cn": "蜂鸟",
+    "models": [
+      "HELIX",
+      "SOLIX"
+    ],
+    "ui": "按键/触屏；Views + X-Press 菜单",
+    "best_for": "淡水结构/草区，Side Imaging 强",
+    "first": [
+      "Views 选 Sonar",
+      "X-Press 菜单调 Sensitivity/Range",
+      "SwitchFire 选 Clear/Max",
+      "Side Imaging 看两侧结构",
+      "Contour/Chart 标点"
+    ],
+    "strengths": [
+      "Side Imaging/MEGA",
+      "结构细节",
+      "i-Pilot 联动"
+    ],
+    "caveats": [
+      "菜单层级多",
+      "侧扫需要船速配合"
+    ],
+    "sources": [
+      {
+        "title": "Humminbird 操作手册（Views/Side Imaging）",
+        "url": "https://humminbird.johnsonoutdoors.com/sites/default/files/2023-03/hum_productmanual_ops_1100c_531840e.pdf",
+        "type": "官方手册"
+      }
+    ],
+    "confidence": "high",
+    "display_types": [
+      "2D",
+      "Down Imaging 下扫",
+      "Side Imaging 侧扫",
+      "MEGA Live 实时前扫",
+      "MEGA 360"
+    ]
+  },
+  {
+    "id": "brand.simrad",
+    "brand": "Simrad",
+    "cn": "西姆拉德",
+    "models": [
+      "GO",
+      "NSS",
+      "NSX"
+    ],
+    "ui": "触屏；Home + Echosounder",
+    "best_for": "船钓/海钓，Navico 家族",
+    "first": [
+      "Home 选 Echosounder",
+      "Gain 先 Auto，再加偏移",
+      "Range 自动/手动",
+      "分屏 2D + DownScan",
+      "标航点"
+    ],
+    "strengths": [
+      "触屏流畅",
+      "与 Lowrance 同源",
+      "自动增益稳"
+    ],
+    "caveats": [
+      "与 Lowrance 菜单相似但名称不同",
+      "老款 GO 与 NSX 差异"
+    ],
+    "sources": [
+      {
+        "title": "Simrad GO7 操作手册（Auto gain）",
+        "url": "https://www.manualslib.com/manual/928811/Simrad-Go7.html?page=78",
+        "type": "官方手册"
+      }
+    ],
+    "confidence": "high",
+    "display_types": [
+      "2D",
+      "DownScan 下扫",
+      "SideScan 侧扫",
+      "ActiveTarget 实时前扫",
+      "StructureScan 3D"
+    ]
+  },
+  {
+    "id": "brand.raymarine",
+    "brand": "Raymarine",
+    "cn": "雷松",
+    "models": [
+      "Element",
+      "Axiom"
+    ],
+    "ui": "触屏/按键；LightHouse 系统",
+    "best_for": "帆船/游艇/海钓",
+    "first": [
+      "Home 选 Sonar",
+      "Gain 先 Auto，可 ± offset",
+      "Range 自动/手动",
+      "开 RealVision/DownVision（机型支持）",
+      "标点/航迹"
+    ],
+    "strengths": [
+      "LightHouse 界面",
+      "RealVision",
+      "与船电集成"
+    ],
+    "caveats": [
+      "Element 与 Axiom 菜单不同",
+      "部分机型需模块"
+    ],
+    "sources": [
+      {
+        "title": "Raymarine LightHouse 操作说明（Gain）",
+        "url": "https://ca.binnacle.com/pdf/Raymarine%20LightHouse%2019%20Multifunction%20Display%20Operation%20Instructions%2006%202017.pdf",
+        "type": "官方手册"
+      }
+    ],
+    "confidence": "medium",
+    "display_types": [
+      "2D",
+      "DownVision 下扫",
+      "SideVision 侧扫",
+      "RealVision 3D",
+      "RealVision Live（待核）"
+    ]
+  },
+  {
+    "id": "brand.furuno",
+    "brand": "Furuno",
+    "cn": "古野",
+    "models": [
+      "FCV",
+      "GP"
+    ],
+    "ui": "按键/旋钮；商用菜单",
+    "best_for": "专业海钓/商渔，抗干扰强",
+    "first": [
+      "开机选 Echosounder",
+      "Gain 手动/自动",
+      "STC 抑制近距杂波",
+      "TVG 补深度衰减",
+      "Range 手动",
+      "Bottom Lock 看贴底鱼"
+    ],
+    "strengths": [
+      "抗干扰",
+      "深水",
+      "商用可靠"
+    ],
+    "caveats": [
+      "菜单不直观",
+      "家用型号差异大"
+    ],
+    "sources": [
+      {
+        "title": "Fish Finder Brands Guide（Furuno 定位）",
+        "url": "https://fishfinders.co/blog/fish-finder-brands-guide.html",
+        "type": "媒体评测"
+      }
+    ],
+    "confidence": "medium",
+    "display_types": [
+      "2D",
+      "Bottom Lock 贴底",
+      "双频"
+    ]
+  },
+  {
+    "id": "brand.deeper",
+    "brand": "Deeper",
+    "cn": "得朋",
+    "models": [
+      "Smart Sonar",
+      "CHIRP+"
+    ],
+    "ui": "手机 App；无本机屏",
+    "best_for": "岸钓/路亚/便携/租船",
+    "first": [
+      "App 配对 WiFi",
+      "抛投/拖钓",
+      "匀速收线看实时图",
+      "调 Sensitivity",
+      "看鱼深/水温/底图",
+      "保存地图"
+    ],
+    "strengths": [
+      "便携",
+      "抛投",
+      "手机即屏"
+    ],
+    "caveats": [
+      "手机电量/信号",
+      "大风浪稳定性",
+      "不能替代船用大屏"
+    ],
+    "sources": [
+      {
+        "title": "Deeper 官方配对说明",
+        "url": "https://support.deeper.eu/967987-Emparejamiento-con-el-dispositivo-m%C3%B3vil",
+        "type": "官方支持"
+      }
+    ],
+    "confidence": "high",
+    "display_types": [
+      "2D"
+    ]
+  },
+  {
+    "id": "brand.vexilar",
+    "brand": "Vexilar",
+    "cn": "维克斯勒",
+    "models": [
+      "FLX",
+      "FL"
+    ],
+    "ui": "旋钮；冰钓闪光屏",
+    "best_for": "冰钓/浅水",
+    "first": [
+      "探头入冰洞",
+      "Gain 低开，逐步加到见底/饵",
+      "Range 选深度",
+      "Zoom 看贴底",
+      "读旋转闪光"
+    ],
+    "strengths": [
+      "实时",
+      "冰钓经典",
+      "简单耐用"
+    ],
+    "caveats": [
+      "无 GPS/海图",
+      "需要会读闪光"
+    ],
+    "sources": [
+      {
+        "title": "Vexilar FLX 系列手册（Gain）",
+        "url": "https://180sails.com/wp-content/uploads/2024/04/73113OM.pdf",
+        "type": "官方手册"
+      }
+    ],
+    "confidence": "high",
+    "display_types": [
+      "Flasher 闪光屏"
+    ]
+  },
+  {
+    "id": "brand.hikmicro",
+    "brand": "HIKMICRO",
+    "cn": "海康微影",
+    "models": [
+      "FS01",
+      "无线声纳"
+    ],
+    "ui": "手机 App/WiFi",
+    "best_for": "岸钓/路亚/便携",
+    "first": [
+      "App 连 WiFi",
+      "灵敏度调高",
+      "鱼图标选中大",
+      "看深度/水温/地形",
+      "收线看实时"
+    ],
+    "strengths": [
+      "国产",
+      "便携",
+      "价格"
+    ],
+    "caveats": [
+      "菜单简单",
+      "抗干扰/距离有限",
+      "来源多为钓友体验"
+    ],
+    "sources": [
+      {
+        "title": "小红书用户说明（灵敏度/鱼图标）",
+        "url": "https://www.xiaohongshu.com/discovery/item/687dfdbc000000002203e9e6",
+        "type": "钓友"
+      }
+    ],
+    "confidence": "low",
+    "display_types": [
+      "2D"
+    ]
+  },
+  {
+    "id": "brand.lucky",
+    "brand": "Lucky",
+    "cn": "乐琦",
+    "models": [
+      "WiFi 声纳"
+    ],
+    "ui": "手机 App/WiFi",
+    "best_for": "入门/便携",
+    "first": [
+      "App 连 WiFi",
+      "选声纳页",
+      "灵敏度/量程",
+      "看鱼深/底形",
+      "收线扫描"
+    ],
+    "strengths": [
+      "便宜",
+      "入门"
+    ],
+    "caveats": [
+      "精度/距离有限",
+      "说明书简略"
+    ],
+    "sources": [
+      {
+        "title": "乐琦 WiFi 探鱼器 App 说明",
+        "url": "https://www.kuai8.com/down/877212.html",
+        "type": "下载站"
+      }
+    ],
+    "confidence": "low",
+    "display_types": [
+      "2D"
+    ]
+  }
+]

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿汐 · 鱼探品牌实拍课</title>
+<style>
+:root{--bg:#04121e;--ink:#eaf6ff;--ink2:#a9c2d4;--ink3:#6f8ba0;--tide:#2fd5ff;--line:rgba(150,220,255,.14);--amber:#ffc857}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#0b3348,#04121e 60%);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 60px}
+.kicker{font-size:10px;letter-spacing:.2em;color:var(--ink3);font-weight:800}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:13px;line-height:1.6}
+.note{font-size:9.5px;color:var(--ink3);line-height:1.6;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.card{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.shot{background:#020a12;border-bottom:1px solid var(--line)}
+.shot img{display:block;width:100%;height:260px;object-fit:contain;background:#020a12}
+.body{padding:12px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand b{font-size:15px}
+.brand span{font-size:9px;color:var(--tide);border:1px solid rgba(47,213,255,.3);border-radius:999px;padding:2px 7px}
+.meta{font-size:10px;color:var(--ink3);margin-top:4px}
+.sect{font-size:10px;font-weight:800;color:var(--ink2);margin-top:10px;letter-spacing:.04em}
+ol,ul{margin:5px 0 0 16px;padding:0;font-size:11px;color:var(--ink2);line-height:1.7}
+li b{color:var(--ink)}
+.src{font-size:8.5px;color:var(--ink3);margin-top:10px;border-top:1px solid var(--line);padding-top:7px}
+.src a{color:var(--ink3)}
+.warn{background:rgba(255,200,87,.06);border:1px solid rgba(255,200,87,.2);border-radius:12px;padding:10px;margin-top:14px;font-size:10.5px;color:var(--ink2);line-height:1.7}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.shot img{height:220px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">AXI · SONAR BRAND LAB</div>
+  <h1>鱼探品牌实拍课</h1>
+  <div class="sub">用真实屏，不用合成图。先认品牌界面，再学“第一次怎么调”。</div>
+  <div class="note">Garmin / Lowrance / Simrad 三台先做样板；截图来自公开视频，版权归原作者，仅内部教学标注，不对外分发。</div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="shot"><img src="screens_v9/real_garmin_2d.jpg" alt="Garmin 2D sonar"></div>
+      <div class="body">
+        <div class="brand"><b>Garmin 佳明</b><span>2D · Striker/ECHOMAP</span></div>
+        <div class="meta">10.8m · CHIRP 200kHz · 蓝色调</div>
+        <div class="sect">第一次用</div>
+        <ol>
+          <li>Pages → Sonar</li>
+          <li>Range 先 Auto，再按水深手动</li>
+          <li>Gain 先 Auto，再 +/- 微调</li>
+          <li>200kHz 看细节，83kHz 搜范围</li>
+        </ol>
+        <div class="sect">读图重点</div>
+        <ul>
+          <li>底部橙红＝强回波，硬底/礁石</li>
+          <li>底部上方亮斑/短拱＝鱼讯</li>
+          <li>深度数字在左上，先看它再看鱼</li>
+        </ul>
+        <div class="src">来源：B站 BV1ik4y1m7w4 截帧 · 版权归原作者 · 内部教学</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="shot"><img src="screens_v9/real_lowrance_2d.jpg" alt="Lowrance 2D sonar"></div>
+      <div class="body">
+        <div class="brand"><b>Lowrance 劳伦斯</b><span>2D · HOOK/Elite</span></div>
+        <div class="meta">0–30m · 白底 · 橙红底回波</div>
+        <div class="sect">第一次用</div>
+        <ol>
+          <li>Pages → Sonar</li>
+          <li>Auto Sensitivity 打开，再 +/- 偏移</li>
+          <li>Range 自动/手动</li>
+          <li>频率 200/83，开 DownScan 对照</li>
+        </ol>
+        <div class="sect">读图重点</div>
+        <ul>
+          <li>大拱形是鱼，不是结构</li>
+          <li>底部黄色越厚，底越硬</li>
+          <li>白底容易过曝，灵敏度别拉满</li>
+        </ul>
+        <div class="src">来源：Lowrance HOOK2 公开视频缩略图 · 版权归原作者 · 内部教学</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="shot"><img src="screens_v9/real_simrad_2d.jpg" alt="Simrad 2D sonar"></div>
+      <div class="body">
+        <div class="brand"><b>Simrad 西姆拉德</b><span>2D + 分屏 · GO/NSS</span></div>
+        <div class="meta">59.5m · 深水 · 绿/红强度</div>
+        <div class="sect">第一次用</div>
+        <ol>
+          <li>Home → Echosounder</li>
+          <li>Gain 默认 Auto，可加偏移</li>
+          <li>Range 手动锁 60m 左右</li>
+          <li>分屏 2D + DownScan</li>
+        </ol>
+        <div class="sect">读图重点</div>
+        <ul>
+          <li>深水鱼讯是小红点，不是大拱</li>
+          <li>绿色底带是底回波，越厚越硬</li>
+          <li>右侧数字是深度/速度/温度</li>
+        </ul>
+        <div class="src">来源：Simrad GO 公开视频缩略图 · 版权归原作者 · 内部教学</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="shot"><img src="screens_v9/real_raymarine_ui.jpg" alt="Raymarine UI"></div>
+      <div class="body">
+        <div class="brand"><b>Raymarine 雷松</b><span>LightHouse 界面</span></div>
+        <div class="meta">Element 菜单 · 不是声纳画面</div>
+        <div class="sect">先认界面</div>
+        <ol>
+          <li>Home 选 Sonar</li>
+          <li>Gain Auto，可 ± offset</li>
+          <li>Range 自动/手动</li>
+          <li>RealVision/DownVision 按机型</li>
+        </ol>
+        <div class="sect">注意</div>
+        <ul>
+          <li>这是功能菜单，不是鱼拱图</li>
+          <li>Raymarine 的声纳图要进 Sonar 页再看</li>
+        </ul>
+        <div class="src">来源：Raymarine Element 公开视频缩略图 · 版权归原作者 · 内部教学</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn">
+    三台真实屏只是开始：下扫、侧扫、实时前扫要分别截图。品牌菜单以机型/固件为准，别拿一台的按键套另一台。
+  </div>
+</div>
+</body>
+</html>

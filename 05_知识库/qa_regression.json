@@ -1,0 +1,275 @@
+[
+  {
+    "id": "q001",
+    "q": "小胖子钓鲅鱼好用吗",
+    "context": {
+      "water": "sea",
+      "target": "鲅鱼"
+    },
+    "must": [
+      "lure.xiaopangzi.jig",
+      "target:鲅鱼",
+      "usage:fast_retrieve"
+    ],
+    "avoid": [
+      "lure.xiaopangzi.crank"
+    ]
+  },
+  {
+    "id": "q002",
+    "q": "小胖子船钓鲅鱼怎么配",
+    "context": {
+      "water": "sea",
+      "target": "鲅鱼",
+      "boat": true
+    },
+    "must": [
+      "structure",
+      "weights",
+      "line",
+      "usage"
+    ],
+    "avoid": [
+      "crank"
+    ]
+  },
+  {
+    "id": "q003",
+    "q": "小胖子岸投鲅鱼用多少克",
+    "context": {
+      "water": "sea",
+      "target": "鲅鱼",
+      "shore": true
+    },
+    "must": [
+      "region_weights",
+      "shore_usage"
+    ],
+    "avoid": [
+      "crank"
+    ]
+  },
+  {
+    "id": "q004",
+    "q": "小胖子是crank吗",
+    "context": {},
+    "must": [
+      "homonym",
+      "lure.xiaopangzi.crank"
+    ],
+    "avoid": [
+      "only_jig"
+    ]
+  },
+  {
+    "id": "q005",
+    "q": "淡水小胖子能钓鲈鱼吗",
+    "context": {
+      "water": "fresh",
+      "target": "鲈鱼"
+    },
+    "must": [
+      "lure.xiaopangzi.crank",
+      "usage:crank"
+    ],
+    "avoid": [
+      "lure.xiaopangzi.jig"
+    ]
+  },
+  {
+    "id": "q006",
+    "q": "小胖子亮片不转怎么办",
+    "context": {
+      "lure": "小胖子"
+    },
+    "must": [
+      "bearing_swivel",
+      "retrieve_speed",
+      "weight"
+    ],
+    "avoid": []
+  },
+  {
+    "id": "q007",
+    "q": "青岛船钓鲅鱼用什么铁板",
+    "context": {
+      "region": "青岛",
+      "target": "鲅鱼",
+      "boat": true
+    },
+    "must": [
+      "weights:40-60g",
+      "usage:fast_retrieve"
+    ],
+    "avoid": []
+  },
+  {
+    "id": "q008",
+    "q": "大连岸投鲅鱼线组",
+    "context": {
+      "region": "大连",
+      "target": "鲅鱼",
+      "shore": true
+    },
+    "must": [
+      "weights:40-80g",
+      "line:PE1.0-1.2",
+      "leader"
+    ],
+    "avoid": []
+  },
+  {
+    "id": "q009",
+    "q": "舟山外海鲅鱼铁板克重",
+    "context": {
+      "region": "舟山",
+      "target": "鲅鱼",
+      "offshore": true
+    },
+    "must": [
+      "weights:130-180g",
+      "wire_leader"
+    ],
+    "avoid": []
+  },
+  {
+    "id": "q010",
+    "q": "厦门岸投马鲛用什么",
+    "context": {
+      "region": "厦门",
+      "target": "马鲛",
+      "shore": true
+    },
+    "must": [
+      "weights:20g",
+      "usage:fall"
+    ],
+    "avoid": []
+  },
+  {
+    "id": "q011",
+    "q": "珠海万山马鲛船钓怎么配",
+    "context": {
+      "region": "珠海",
+      "target": "马鲛",
+      "boat": true
+    },
+    "must": [
+      "weights:60-100g",
+      "line"
+    ],
+    "avoid": []
+  },
+  {
+    "id": "q012",
+    "q": "小胖子能钓带鱼吗",
+    "context": {
+      "target": "带鱼"
+    },
+    "must": [
+      "target:带鱼",
+      "usage"
+    ],
+    "avoid": [
+      "only鲅鱼"
+    ]
+  },
+  {
+    "id": "q013",
+    "q": "亮片铁板和铁板有什么区别",
+    "context": {},
+    "must": [
+      "lure.xiaopangzi.jig",
+      "lure.metal_jig",
+      "difference"
+    ],
+    "avoid": []
+  },
+  {
+    "id": "q014",
+    "q": "复合亮片和旋转亮片区别",
+    "context": {},
+    "must": [
+      "lure.spinnerbait",
+      "lure.spinner",
+      "difference"
+    ],
+    "avoid": []
+  },
+  {
+    "id": "q015",
+    "q": "米诺和铅笔区别",
+    "context": {},
+    "must": [
+      "lure.minnow",
+      "lure.pencil",
+      "difference"
+    ],
+    "avoid": []
+  },
+  {
+    "id": "q016",
+    "q": "倒钓和德州区别",
+    "context": {},
+    "must": [
+      "rig.drop_shot",
+      "rig.texas",
+      "difference"
+    ],
+    "avoid": []
+  },
+  {
+    "id": "q017",
+    "q": "小胖子钓鲈鱼怎么用",
+    "context": {
+      "water": "fresh",
+      "target": "鲈鱼"
+    },
+    "must": [
+      "lure.xiaopangzi.crank",
+      "usage:crank"
+    ],
+    "avoid": [
+      "lure.xiaopangzi.jig"
+    ]
+  },
+  {
+    "id": "q018",
+    "q": "鲅鱼牙齿切线怎么办",
+    "context": {
+      "target": "鲅鱼"
+    },
+    "must": [
+      "wire_leader",
+      "leader_check"
+    ],
+    "avoid": []
+  },
+  {
+    "id": "q019",
+    "q": "船钓鲅鱼前导线多长",
+    "context": {
+      "target": "鲅鱼",
+      "boat": true
+    },
+    "must": [
+      "leader_length",
+      "wire_30cm"
+    ],
+    "avoid": []
+  },
+  {
+    "id": "q020",
+    "q": "小胖子能钓金枪吗",
+    "context": {
+      "target": "金枪"
+    },
+    "must": [
+      "target:金枪?",
+      "boundary"
+    ],
+    "avoid": [
+      "guarantee"
+    ]
+  }
+]

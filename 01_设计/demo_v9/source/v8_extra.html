@@ -1,0 +1,267 @@
+<style>
+/* ================= v8 新增：新手引导 / 发现 / 鱼百科 / 工具百科 / 赶海 / 钓伴 ================= */
+.onb{position:absolute;inset:0;z-index:2000;display:none;flex-direction:column;padding:64px 20px 22px;
+  background:radial-gradient(120% 80% at 50% 0%,#0B2236 0%,#050C18 55%,#03070E 100%);overflow-y:auto}
+.onb.on{display:flex}
+.onb-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-3);letter-spacing:.08em}
+.onb-top button{background:none;border:0;color:var(--ink-3);font-size:12px;padding:6px}
+.onb-dots{display:flex;gap:6px;margin:18px 0 26px}
+.onb-dots i{width:26px;height:4px;border-radius:2px;background:rgba(255,255,255,.14);transition:all .3s}
+.onb-dots i.on{background:var(--tide);box-shadow:0 0 12px rgba(47,213,255,.5)}
+.onb h2{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.onb .lead{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin-top:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:10px;padding:15px 14px;
+  border-radius:16px;border:1px solid var(--glass-line);background:rgba(255,255,255,.035);color:var(--ink);transition:all .2s}
+.opt .o-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:rgba(255,255,255,.05);flex:none}
+.opt b{font-size:14.5px;display:block}
+.opt span{font-size:11px;color:var(--ink-3);display:block;margin-top:2px;line-height:1.5}
+.opt.on{border-color:rgba(47,213,255,.65);background:rgba(47,213,255,.09);box-shadow:0 0 0 1px rgba(47,213,255,.25) inset}
+.opt.on .o-ic{background:rgba(47,213,255,.16)}
+.onb-foot{display:flex;gap:10px;margin-top:auto;padding-top:26px}
+.onb-foot .btn{flex:1}
+.find-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.find-card{text-align:left;border-radius:18px;padding:16px 14px;background:rgba(255,255,255,.045);
+  border:1px solid var(--glass-line);color:var(--ink);transition:transform .15s}
+.find-card:active{transform:scale(.98)}
+.find-card .ic2{font-size:26px;line-height:1}
+.find-card b{display:block;font-size:15px;margin-top:9px}
+.find-card span{display:block;font-size:11px;color:var(--ink-3);line-height:1.55;margin-top:4px}
+.fish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.fish-tile{border-radius:16px;padding:12px 8px;text-align:center;background:rgba(255,255,255,.04);
+  border:1px solid var(--glass-line);color:var(--ink)}
+.fish-tile .e{font-size:26px}
+.fish-tile b{display:block;font-size:12.5px;margin-top:6px}
+.fish-tile span{display:block;font-size:9.5px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12.5px;line-height:1.65}
+.kv:last-child{border-bottom:0}
+.kv span{width:44px;flex:none;color:var(--ink-3)}
+.kv b{font-weight:600;color:var(--ink)}
+.chips2{display:flex;gap:7px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips2::-webkit-scrollbar{display:none}
+.chip2{flex:none;height:30px;padding:0 12px;border-radius:15px;font-size:12px;font-weight:600;
+  color:var(--ink-2);border:1px solid var(--glass-line);background:rgba(255,255,255,.03)}
+.chip2.on{color:#04121C;background:var(--tide);border-color:var(--tide)}
+.mate{display:flex;gap:12px;padding:13px;border-radius:16px;border:1px solid var(--glass-line);
+  background:rgba(255,255,255,.035);margin-top:8px;text-align:left;width:100%;color:var(--ink)}
+.mate .ava{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none;
+  background:linear-gradient(135deg,#0E7490,#7C3AED)}
+.mate b{font-size:14px}
+.mate .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.mate .tg{font-size:9.5px;padding:2px 7px;border-radius:8px;background:rgba(47,213,255,.1);color:var(--tide);border:1px solid rgba(47,213,255,.2)}
+.mate .tg.gold{background:rgba(255,208,102,.1);color:#FFD166;border-color:rgba(255,208,102,.25)}
+.tide-bar{position:relative;height:54px;border-radius:12px;margin-top:12px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(47,213,255,.16),rgba(47,213,255,.03));border:1px solid rgba(47,213,255,.18)}
+.tide-bar .win{position:absolute;top:0;bottom:0;left:34%;width:26%;background:rgba(255,208,102,.22);border-left:1px dashed #FFD166;border-right:1px dashed #FFD166}
+.tide-bar .lbl{position:absolute;bottom:4px;font-size:9px;color:var(--ink-3)}
+.tide-bar .now{position:absolute;top:6px;font-size:9px;color:#FFD166}
+.spot-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12.5px}
+.spot-row:last-child{border-bottom:0}
+.spot-row b{font-size:13.5px}
+.spot-row span{color:var(--ink-3);font-size:11px}
+</style>
+<script>
+(function(){
+  const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  /* ---------------- 数据 ---------------- */
+  const FISH=[
+    {id:'jiyu',n:'鲫鱼',e:'🐟',alias:'鲫瓜子 / 土鲫',hab:'底层鱼，喜静水、水草边、缓流回湾，全年可钓',season:'3–5 月、9–11 月最肥',method:'台钓手竿，小钩细线，调灵抓轻口',bait:'蚯蚓、红虫、腥香商品饵',tip:'口轻，浮漂调 2–3 目，别等黑漂'},
+    {id:'liyu',n:'鲤鱼',e:'🐠',alias:'拐子 / 鲤拐',hab:'底层，喜深水、淤泥底、障碍物附近，警觉性高',season:'4–6 月、9–10 月',method:'台钓/传统钓，粗线大钩守底',bait:'玉米、红薯、颗粒、谷香饵',tip:'先打窝再守，别频繁提竿'},
+    {id:'caoyu',n:'草鱼',e:'🐟',alias:'鲩鱼 / 草鲩',hab:'中上层，喜水草、芦苇边，夏季活跃',season:'5–9 月',method:'长竿钓浮或钓半水，草饵',bait:'嫩草、玉米、发酵饵',tip:'天热中午也能钓，找水草边'},
+    {id:'lianyong',n:'鲢鳙',e:'🐟',alias:'花鲢 / 胖头',hab:'中上层滤食，喜高温、肥水、深水区',season:'6–9 月',method:'浮钓，大漂大饵，找水层',bait:'酸臭发酵饵、雾化饵',tip:'靠雾化诱鱼，频率比饵料更重要'},
+    {id:'qiaozui',n:'翘嘴',e:'🐠',alias:'翘嘴鲌 / 白鱼',hab:'中上层掠食，喜流水、开阔水面，晨昏炸水',season:'4–6 月、9–11 月',method:'路亚：米诺、VIB、亮片，远投搜表层',bait:'拟饵（白/银/自然色）',tip:'看到炸水再打，别盲目抛'},
+    {id:'luyu',n:'鲈鱼',e:'🐟',alias:'加州鲈 / 海鲈（分淡海）',hab:'掠食性，喜结构区、桥墩、乱石、水草边缘',season:'春末秋初',method:'路亚：软虫、铅笔、小胖子',bait:'软虫、虾型饵',tip:'贴结构打，慢收多停顿'},
+    {id:'heiyu',n:'黑鱼',e:'🐍',alias:'乌鳢 / 财鱼',hab:'底层伏击，喜水草密集浅水，护崽期凶猛',season:'5–9 月',method:'雷蛙、软虫，重草区作钓',bait:'雷蛙、活饵',tip:'护崽期别钓，容易伤鱼群'},
+    {id:'guiyu',n:'鳜鱼',e:'🐟',alias:'桂鱼 / 季花鱼',hab:'底层伏击，喜乱石、桥墩、深潭',season:'4–6 月、9–11 月',method:'路亚：德州钓组、铅头钩跳底',bait:'软虫、小鱼',tip:'贴底慢跳，感觉挂底别急着拉'},
+    {id:'huangsang',n:'黄颡鱼',e:'🐟',alias:'黄鸭叫 / 昂刺',hab:'底层，喜流水、石缝，夜行性强',season:'4–10 月，夜钓最好',method:'串钩、手竿钓底，夜钓',bait:'蚯蚓、鸡肝',tip:'背鳍有刺，摘钩用毛巾'},
+    {id:'makou',n:'马口',e:'🐟',alias:'溪哥 / 桃花鱼',hab:'溪流中上层，喜清澈流水、急流浅滩',season:'4–10 月',method:'微物路亚：小亮片、小虫',bait:'小亮片、红虫',tip:'溪流作钓注意脚下湿滑'},
+    {id:'heidiao',n:'黑鲷',e:'🐟',alias:'黑立 / 黑加吉',hab:'近海礁石、防波堤，喜潮汐活水',season:'10–次年4 月',method:'矶钓、前打，南极虾打窝',bait:'南极虾、沙蚕',tip:'看潮汐，涨七分、落三分最开口'},
+    {id:'hailu',n:'海鲈',e:'🐟',alias:'七星鲈 / 花鲈',hab:'河口、防波堤、礁石边缘，掠食性',season:'4–6 月、9–12 月',method:'海路亚：米诺、铁板、软虫',bait:'米诺、软虫',tip:'夜钓涨潮撞墙流最有效'}
+  ];
+  const GEAR=[
+    {g:'竿',items:[['台钓竿','4.5 / 5.4m，28 调，新手一支够用'],['路亚竿','ML 调 2.1m，泛用淡水'],['矶钓竿','1.5 号 5.3m，海钓入门'],['筏竿','船钓/筏钓，短竿软尾']]},
+    {g:'线',items:[['主线','台钓 1.5–2.5 号，路亚 PE 0.8–1.2 号'],['子线','比主线小 1–2 号，碳线更耐磨'],['前导','海钓/路亚加 3–6 号碳前导']]},
+    {g:'钩',items:[['袖钩','鲫鱼/白条，2–5 号'],['伊势尼','鲤草大物，5–10 号'],['铅头钩','路亚软虫，3–10g'],['三本钩','米诺/铁板替换钩']]},
+    {g:'漂',items:[['枣核漂','抗走水，野钓通用'],['长身漂','灵敏度高，钓轻口'],['阿波','矶钓用，按水流选号'],['夜光漂','夜钓必备，带电池']]},
+    {g:'饵',items:[['商品饵','腥香/谷香/果香，按季节换'],['活饵','蚯蚓、红虫、沙蚕'],['拟饵','米诺、VIB、软虫、雷蛙'],['窝料','酒米、颗粒、发酵玉米']]},
+    {g:'配件',items:[['钓箱/钓椅','带靠背，久坐不累'],['抄网','大物必备，别用手提线'],['偏光镜','看清水下结构'],['救生衣','海钓/矶钓强制']]}
+  ];
+  const MATES=[
+    {id:'m1',n:'老周',city:'武汉',style:'台钓',water:'东湖 / 府河',time:'周六日',exp:'本地 20 年',note:'愿意带新手，装备可以借你，先看两竿再上手',newbie:true},
+    {id:'m2',n:'阿凯',city:'武汉',style:'路亚',water:'梁子湖',time:'周五晚',exp:'路亚 6 年',note:'翘嘴、鳜鱼，能带你走一遍标点，新手可跟',newbie:true},
+    {id:'m3',n:'小满',city:'青岛',style:'海钓',water:'麦岛 / 灵山岛',time:'周末',exp:'海钓 8 年',note:'岸投黑头，安全第一，救生衣必须穿',newbie:true},
+    {id:'m4',n:'阿杰',city:'杭州',style:'台钓',water:'千岛湖',time:'节假日',exp:'库钓 10 年',note:'库钓大鲤，愿意带人，但要能早起',newbie:false},
+    {id:'m5',n:'老陈',city:'厦门',style:'矶钓',water:'五缘湾',time:'随时',exp:'矶钓 12 年',note:'矶钓入门，全套装备齐，教你读潮汐',newbie:true},
+    {id:'m6',n:'小林',city:'成都',style:'路亚',water:'三岔湖',time:'周末',exp:'路亚 3 年',note:'路亚新手友好，先约着去看看',newbie:true}
+  ];
+  const TIDE=[
+    {n:'青岛·栈桥西侧礁石',t:'干潮前 1.5h – 干潮后 1h',target:'蛤蜊、海螺、小螃蟹'},
+    {n:'威海·小石岛',t:'干潮前后 2h',target:'海螺、牡蛎、石蟹'},
+    {n:'厦门·五缘湾滩涂',t:'干潮前 2h – 干潮后 1h',target:'蛤蜊、蛏子、招潮蟹'}
+  ];
+
+  /* ---------------- 注入 onboarding ---------------- */
+  const onb=document.createElement('div');
+  onb.className='onb';onb.id='onb';
+  onb.innerHTML=`<div class="onb-top"><span>新手引导 · 30 秒</span><button onclick="skipOnb()">跳过</button></div>
+    <div class="onb-dots" id="onbDots"></div><div id="onbBody"></div>
+    <div class="onb-foot"><button class="btn ghost" id="onbBack" onclick="onbBack()">上一步</button><button class="btn pri" id="onbNext" onclick="onbNext()">下一步</button></div>`;
+  document.getElementById('screen').appendChild(onb);
+
+  const ONB={step:1,id:'',styles:[],goals:[]};
+  window.ONB=ONB;
+  const IDS=[['new','新手','第一次拿竿，想先学会怎么钓'],['mid','有点经验','钓过几次，想钓得更好'],['pro','老手','常钓，想找新地方 / 带带人']];
+  const STYLES=['台钓','路亚','海钓','矶钓','筏钓','赶海'];
+  const GOALS=['找钓点','找钓伴','学钓法','记渔获'];
+
+  window.renderOnb=function(){
+    const b=document.getElementById('onbBody'),d=document.getElementById('onbDots');
+    d.innerHTML=[1,2,3].map(i=>`<i class="${i<=ONB.step?'on':''}"></i>`).join('');
+    document.getElementById('onbBack').style.visibility=ONB.step>1?'visible':'hidden';
+    document.getElementById('onbNext').textContent=ONB.step===3?'完成，开始用':'下一步';
+    if(ONB.step===1){
+      b.innerHTML=`<h2>你是哪种钓友？</h2><div class="lead">没有对错，只影响我们给你推荐什么。</div>`+
+        IDS.map(([k,t,s])=>`<button class="opt ${ONB.id===k?'on':''}" onclick="onbPick('id','${k}')"><span class="o-ic">${k==='new'?'🌱':k==='mid'?'🎣':'🏆'}</span><span><b>${t}</b><span>${s}</span></span></button>`).join('');
+    }else if(ONB.step===2){
+      b.innerHTML=`<h2>想了解哪几种钓法？</h2><div class="lead">可以多选，以后在「发现」里会优先展示。</div>`+
+        STYLES.map(s=>`<button class="opt ${ONB.styles.includes(s)?'on':''}" onclick="onbPick('style','${s}')"><span class="o-ic">${s==='台钓'?'🎏':s==='路亚'?'🐠':s==='海钓'?'🌊':s==='矶钓'?'🪨':s==='筏钓'?'🛶':'🐚'}</span><span><b>${s}</b><span>${s==='赶海'?'退潮后去滩涂找海鲜':'对应的竿、线、饵和标点'}</span></span></button>`).join('');
+    }else{
+      b.innerHTML=`<h2>先想做什么？</h2><div class="lead">我们会把你的首页调成对应的样子。</div>`+
+        GOALS.map(g=>`<button class="opt ${ONB.goals.includes(g)?'on':''}" onclick="onbPick('goal','${g}')"><span class="o-ic">${g==='找钓点'?'📍':g==='找钓伴'?'🤝':g==='学钓法'?'📖':'📸'}</span><span><b>${g}</b><span>${g==='找钓伴'?'到新地方，找个本地人带一带':'选它，首页会优先出现'}</span></span></button>`).join('');
+    }
+  };
+  window.onbPick=function(kind,val){
+    if(kind==='id')ONB.id=val;
+    if(kind==='style'){const i=ONB.styles.indexOf(val);i>=0?ONB.styles.splice(i,1):ONB.styles.push(val);}
+    if(kind==='goal'){const i=ONB.goals.indexOf(val);i>=0?ONB.goals.splice(i,1):ONB.goals.push(val);}
+    renderOnb();
+  };
+  window.onbNext=function(){
+    if(ONB.step<3){ONB.step++;renderOnb();return;}
+    LS.set('axi_onb',JSON.stringify({id:ONB.id,styles:ONB.styles,goals:ONB.goals}));
+    document.getElementById('onb').classList.remove('on');
+    const st=ONB.styles.length?ONB.styles.join(' / '):'台钓';
+    toast(`已为你定制：${st}${ONB.goals.length?' · '+ONB.goals.join(' / '):''}`);
+    if(ONB.goals.includes('找钓伴'))setTimeout(()=>openCompanion(),600);
+  };
+  window.onbBack=function(){if(ONB.step>1){ONB.step--;renderOnb();}};
+  window.skipOnb=function(){LS.set('axi_onb','{"skipped":1}');document.getElementById('onb').classList.remove('on');};
+  window.showOnb=function(){ONB.step=1;renderOnb();document.getElementById('onb').classList.add('on');};
+
+  /* ---------------- 发现 ---------------- */
+  window.openDiscover=function(){
+    openSheet(`<div class="h-title">发现</div><div class="sub">先认鱼、再认装备；到新地方，找个钓伴。</div>
+      <div class="find-grid">
+        <button class="find-card" onclick="openFishDex()"><div class="ic2">🐟</div><b>鱼百科</b><span>12 种常见鱼：习性、季节、钓法、饵料</span></button>
+        <button class="find-card" onclick="openGearDex()"><div class="ic2">🎣</div><b>工具百科</b><span>竿 / 线 / 钩 / 漂 / 饵 / 配件，新手怎么买</span></button>
+        <button class="find-card" onclick="openTide()"><div class="ic2">🌊</div><b>赶海</b><span>潮汐窗口、赶海点、装备与安全</span></button>
+        <button class="find-card" onclick="openCompanion()"><div class="ic2">🤝</div><b>找钓伴</b><span>本地老手带一带，新手不白跑</span></button>
+      </div>
+      <div class="card" style="margin-top:14px"><div style="font-size:12px;color:var(--ink-2);line-height:1.7">阿汐建议：第一次去陌生水域，先看「鱼百科」认鱼，再在「找钓伴」约一个本地人，比买一堆装备有用。</div></div>`);
+  };
+
+  /* ---------------- 鱼百科 ---------------- */
+  window.openFishDex=function(){
+    openSheet(`<div class="h-title">鱼百科</div><div class="sub">先认鱼，再谈钓法 · 12 种常见目标鱼</div>
+      <div class="fish-grid">${FISH.map(f=>`<button class="fish-tile" onclick="openFish('${f.id}')"><div class="e">${f.e}</div><b>${f.n}</b><span>${f.alias}</span></button>`).join('')}</div>
+      <div class="card" style="margin-top:14px"><div style="font-size:11.5px;color:var(--ink-3);line-height:1.7">图片位待接入鱼种图资产；当前用占位图演示交互。</div></div>`);
+  };
+  window.openFish=function(id){
+    const f=FISH.find(x=>x.id===id);if(!f)return;
+    openSheet(`<button class="btn ghost sm" onclick="openFishDex()">← 返回鱼百科</button>
+      <div class="h-title" style="margin-top:10px">${f.e} ${f.n}</div><div class="sub">${f.alias}</div>
+      <div class="card" style="margin-top:12px">
+        <div class="kv"><span>习性</span><b>${f.hab}</b></div>
+        <div class="kv"><span>季节</span><b>${f.season}</b></div>
+        <div class="kv"><span>钓法</span><b>${f.method}</b></div>
+        <div class="kv"><span>饵料</span><b>${f.bait}</b></div>
+      </div>
+      <div class="alert gold" style="margin-top:12px"><div style="flex:1"><b>阿汐提醒</b><br>${f.tip}</div></div>`);
+  };
+
+  /* ---------------- 工具百科 ---------------- */
+  let GEAR_CAT='竿';
+  window.openGearDex=function(){
+    openSheet(`<div class="h-title">工具百科</div><div class="sub">新手别一次买齐，先买对三样</div>
+      <div class="chips2">${GEAR.map(g=>`<button class="chip2 ${GEAR_CAT===g.g?'on':''}" onclick="setGear('${g.g}')">${g.g}</button>`).join('')}</div>
+      <div id="gearList" style="margin-top:6px">${gearHtml()}</div>
+      <div class="alert" style="margin-top:12px"><div style="flex:1"><b>新手三件套</b><br>一根竿 + 一套线组 + 一盒饵，先钓起来，再按目标鱼补装备。</div></div>`);
+  };
+  function gearHtml(){const g=GEAR.find(x=>x.g===GEAR_CAT);
+    return g.items.map(([n,d])=>`<div class="kv"><span style="width:70px">${n}</span><b>${d}</b></div>`).join('');}
+  window.setGear=function(cat){GEAR_CAT=cat;const el=document.getElementById('gearList');if(el)el.innerHTML=gearHtml();
+    document.querySelectorAll('.chip2').forEach(c=>c.classList.toggle('on',c.textContent===cat));};
+
+  /* ---------------- 赶海 ---------------- */
+  window.openTide=function(){
+    openSheet(`<div class="h-title">赶海</div><div class="sub">看潮汐，不看运气 · 干潮前后才是窗口</div>
+      <div class="card" style="margin-top:12px">
+        <div style="font-size:11px;color:var(--ink-3)">今日潮汐窗口（示例）</div>
+        <div class="tide-bar"><div class="win"></div><div class="now" style="left:46%">现在</div><div class="lbl" style="left:8px">涨潮</div><div class="lbl" style="right:8px">涨潮</div></div>
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-3);margin-top:6px"><span>干潮 14:20</span><span>窗口 12:50–15:20</span></div>
+      </div>
+      <div class="card" style="margin-top:10px"><div style="font-size:11px;color:var(--ink-3);margin-bottom:4px">赶海点</div>
+        ${TIDE.map(t=>`<div class="spot-row"><div><b>${t.n}</b><br><span>${t.t}</span></div><div style="text-align:right"><span>${t.target}</span></div></div>`).join('')}
+      </div>
+      <div class="card" style="margin-top:10px"><div style="font-size:11px;color:var(--ink-3);margin-bottom:6px">装备与安全</div>
+        <div style="font-size:12px;line-height:1.9;color:var(--ink-2)">雨鞋 · 防滑手套 · 小耙子 · 水桶 · 头灯 · 潮汐表<br>
+        <b style="color:var(--coral)">别去外礁、别在涨潮时恋战、结伴而行、看住孩子。</b></div>
+      </div>`);
+  };
+
+  /* ---------------- 找钓伴（导钓） ---------------- */
+  let MATE_F='全部',MATE_NEW=false;
+  window.openCompanion=function(){
+    MATE_F='全部';MATE_NEW=false;
+    openSheet(`<div class="h-title">找钓伴</div><div class="sub">到新地方，找个本地人带一带；老手也愿意带人。免费互助，不收费。</div>
+      <div class="chips2">
+        ${['全部','台钓','路亚','海钓','矶钓'].map(s=>`<button class="chip2 ${s==='全部'?'on':''}" onclick="setMate('${s}')">${s}</button>`).join('')}
+        <button class="chip2" onclick="toggleMateNew()">只带新手</button>
+      </div>
+      <div id="mateList">${mateHtml()}</div>
+      <div class="alert" style="margin-top:12px"><div style="flex:1"><b>安全与边界</b><br>钓伴是互助，不收费、不打包交通住宿；禁钓区、禁渔期不约；见面前先在 App 里聊清楚。</div></div>`);
+  };
+  function mateHtml(){
+    const list=MATES.filter(m=>(MATE_F==='全部'||m.style===MATE_F)&&(!MATE_NEW||m.newbie));
+    return list.map(m=>`<button class="mate" onclick="openMate('${m.id}')">
+      <div class="ava">${m.n.slice(0,1)}</div>
+      <div style="flex:1;min-width:0"><div class="row" style="justify-content:space-between"><b>${m.n}</b><span style="font-size:10.5px;color:var(--ink-3)">${m.city}</span></div>
+      <div class="tags"><span class="tg">${m.style}</span><span class="tg">${m.water}</span><span class="tg">${m.time}</span>${m.newbie?'<span class="tg gold">可带新手</span>':''}</div>
+      <div style="font-size:11px;color:var(--ink-2);margin-top:6px;line-height:1.55">${m.note}</div></div></button>`).join('');
+  }
+  window.setMate=function(s){MATE_F=s;const el=document.getElementById('mateList');if(el)el.innerHTML=mateHtml();
+    document.querySelectorAll('.chip2').forEach(c=>{if(['全部','台钓','路亚','海钓','矶钓'].includes(c.textContent))c.classList.toggle('on',c.textContent===s);});};
+  window.toggleMateNew=function(){MATE_NEW=!MATE_NEW;const el=document.getElementById('mateList');if(el)el.innerHTML=mateHtml();};
+  window.openMate=function(id){
+    const m=MATES.find(x=>x.id===id);if(!m)return;
+    openSheet(`<button class="btn ghost sm" onclick="openCompanion()">← 返回钓伴</button>
+      <div class="row" style="gap:14px;margin-top:14px"><div class="ava" style="width:64px;height:64px;border-radius:20px;font-size:24px">${m.n.slice(0,1)}</div>
+      <div><div style="font-size:20px;font-weight:900">${m.n}</div><div class="tags" style="margin-top:6px"><span class="tg">${m.style}</span><span class="tg">${m.water}</span>${m.newbie?'<span class="tg gold">可带新手</span>':''}</div></div></div>
+      <div class="card" style="margin-top:14px"><div class="kv"><span>常钓</span><b>${m.water}</b></div><div class="kv"><span>时间</span><b>${m.time}</b></div><div class="kv"><span>经验</span><b>${m.exp}</b></div><div class="kv"><span>说明</span><b>${m.note}</b></div></div>
+      <button class="btn pri" style="margin-top:16px" onclick="askMate('${m.n}')">约 TA 一起钓</button>
+      <button class="btn ghost" style="margin-top:8px" onclick="toast('已收藏，去「渔圈」可以找到')">先收藏</button>`);
+  };
+  window.askMate=function(n){toast(`已向 ${n} 发出约钓请求，等 TA 回复`);};
+
+  /* ---------------- 入口：地图右侧栏 ---------------- */
+  const rail=document.querySelector('.rail');
+  if(rail){
+    const b=document.createElement('button');
+    b.className='iconbtn glass';b.title='发现';
+    b.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>';
+    b.onclick=openDiscover;
+    rail.insertBefore(b,rail.firstChild);
+  }
+
+  /* ---------------- 启动 ---------------- */
+  const q=new URLSearchParams(location.search);
+  if(q.get('onb')==='1')setTimeout(showOnb,400);
+  else if(q.get('onb')!=='0')setTimeout(()=>{if(!LS.get('axi_onb'))showOnb();},1000);
+  if(q.get('sheet')==='discover')setTimeout(openDiscover,900);
+  if(q.get('sheet')==='fish')setTimeout(openFishDex,900);
+  if(q.get('sheet')==='gear')setTimeout(openGearDex,900);
+  if(q.get('sheet')==='tide')setTimeout(openTide,900);
+  if(q.get('sheet')==='mate')setTimeout(openCompanion,900);
+})();
+</script>

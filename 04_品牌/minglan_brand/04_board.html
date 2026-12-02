@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1600px;height:1180px}
+  body{background:#0A0D16;color:#fff;overflow:hidden;
+    font-family:"SF Pro Display","Helvetica Neue",Arial,sans-serif;position:relative}
+  .wrap{padding:64px 72px 96px}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:26px}
+  .kicker{font-family:"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.3em;color:#4E5D7C}
+  .title{font-family:"Hiragino Sans GB",sans-serif;font-weight:600;font-size:48px;letter-spacing:.14em;margin-top:12px}
+  .meta{font-family:"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.22em;color:#3E4B66;text-align:right;line-height:2}
+  .hero{margin-top:44px;display:flex;align-items:center;gap:60px;background:linear-gradient(120deg,#0B1224,#101A33 60%,#131A3A);
+    border:1px solid rgba(255,255,255,.07);border-radius:26px;padding:52px 64px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-160px;top:-200px;width:600px;height:600px;
+    background:radial-gradient(circle,rgba(56,189,248,.15),transparent 65%)}
+  .hero svg{width:190px;height:190px}
+  .hero .wm{position:absolute;right:-40px;top:-60px;width:520px;height:520px}
+  .hero .zh{font-family:"Hiragino Sans GB",sans-serif;font-weight:600;font-size:96px;letter-spacing:.12em;line-height:1}
+  .hero .en{font-weight:300;font-size:20px;letter-spacing:.5em;color:#9DB4E8;margin-top:16px}
+  .hero .tag{font-size:10px;letter-spacing:.34em;color:#54648A;margin-top:10px}
+  .row{display:flex;gap:32px;margin-top:40px}
+  .card{flex:1;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:28px;background:rgba(255,255,255,.015)}
+  .card h4{font-family:"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.26em;color:#54648A;font-weight:500;margin-bottom:20px}
+  .sw{display:flex;flex-direction:column;gap:14px}
+  .sw div{display:flex;align-items:center;gap:12px}
+  .dot{width:34px;height:34px;border-radius:10px;flex:none}
+  .hex{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:#96A6C6}
+  .hex b{display:block;color:#E6EDFB;font-weight:500;font-size:12px;margin-bottom:1px}
+  .spec{font-family:"Hiragino Sans GB",sans-serif;font-size:54px;font-weight:600;letter-spacing:.1em;line-height:1.2}
+  .spec2{font-size:24px;font-weight:300;letter-spacing:.32em;color:#9DB4E8;margin-top:10px}
+  .spec3{font-family:"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.18em;color:#54648A;margin-top:14px;line-height:2}
+  .icons{display:flex;align-items:flex-end;gap:22px}
+  .note{font-size:11px;line-height:1.9;color:#6E7E9E;margin-top:10px}
+  .lightRow{margin-top:32px;display:flex;gap:32px;align-items:center;background:#F4F5F9;border-radius:20px;padding:34px 56px;color:#0B1020}
+  .lightRow svg{width:96px;height:96px}
+  .lightRow .zh{font-family:"Hiragino Sans GB",sans-serif;font-weight:600;font-size:54px;letter-spacing:.1em}
+  .lightRow .en{font-size:13px;font-weight:300;letter-spacing:.42em;color:#6B7A99;margin-top:6px}
+  .lightRow .sp{flex:1}
+  .lightRow .cap{font-family:"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.24em;color:#95A1BA;text-align:right;line-height:2}
+  .foot{position:absolute;left:72px;bottom:36px;font-family:"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.22em;color:#33405C}
+</style></head>
+<body><div class="wrap">
+  <div class="top">
+    <div><div class="kicker">BRAND BOARD / 01</div><div class="title">铭澜 · MINGLAN</div></div>
+    <div class="meta">VERTICAL AI · KNOWLEDGE ENGINE<br/>北京铭澜科技有限公司</div>
+  </div>
+
+  <div class="hero">
+    <svg class="wm" viewBox="0 0 120 120" fill="none"><path d="M14 98 L14 26 C14 26 20 34 30 42 C42 52 52 60 60 68 C68 60 78 52 90 42 C100 34 106 26 106 26 L106 98" stroke="#fff" stroke-opacity=".045" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 120 120" fill="none">
+      <defs><linearGradient id="bg1" x1="14" y1="22" x2="106" y2="98" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7DD3FC"/><stop offset=".45" stop-color="#38BDF8"/>
+        <stop offset=".75" stop-color="#6366F1"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>
+      <path d="M14 98 L14 26 C14 26 20 34 30 42 C42 52 52 60 60 68 C68 60 78 52 90 42 C100 34 106 26 106 26 L106 98"
+        stroke="url(#bg1)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="60" cy="68" r="3.4" fill="#EAF6FF" opacity=".9"/>
+    </svg>
+    <div><div class="zh">铭澜</div><div class="en">MINGLAN</div><div class="tag">VERTICAL AI · KNOWLEDGE ENGINE</div></div>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <h4>COLOR / 主色</h4>
+      <div class="sw">
+        <div><span class="dot" style="background:#38BDF8"></span><span class="hex"><b>Sky 400</b>#38BDF8</span></div>
+        <div><span class="dot" style="background:#6366F1"></span><span class="hex"><b>Indigo 500</b>#6366F1</span></div>
+        <div><span class="dot" style="background:#A78BFA"></span><span class="hex"><b>Violet 400</b>#A78BFA</span></div>
+        <div><span class="dot" style="background:#0A0D16;border:1px solid #26304A"></span><span class="hex"><b>Ink 950</b>#0A0D16</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h4>TYPE / 字体</h4>
+      <div class="spec">铭澜</div>
+      <div class="spec2">MINGLAN</div>
+      <div class="spec3">中文 Hiragino Sans GB / 600<br/>西文 SF Pro Display / 300<br/>字距 0.10–0.50em</div>
+    </div>
+    <div class="card">
+      <h4>ICON / 应用</h4>
+      <div class="icons">
+        <svg width="104" height="104" viewBox="0 0 1024 1024"><defs><linearGradient id="t1" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#101A33"/><stop offset="1" stop-color="#070B14"/></linearGradient><linearGradient id="m1" x1="236" y1="268" x2="788" y2="780" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7DD3FC"/><stop offset=".5" stop-color="#38BDF8"/><stop offset=".8" stop-color="#6366F1"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs><rect width="1024" height="1024" rx="228" fill="url(#t1)"/><rect x="2" y="2" width="1020" height="1020" rx="226" stroke="#fff" stroke-opacity=".10" stroke-width="4"/><path d="M236 780 L236 268 C236 268 300 330 400 412 C460 460 500 492 512 502 C524 492 564 460 624 412 C724 330 788 268 788 268 L788 780" stroke="url(#m1)" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="72" height="72" viewBox="0 0 1024 1024"><defs><linearGradient id="g4" x1="120" y1="80" x2="904" y2="944" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22D3EE"/><stop offset=".55" stop-color="#3B82F6"/><stop offset="1" stop-color="#6D28D9"/></linearGradient></defs><rect width="1024" height="1024" rx="228" fill="url(#g4)"/><path d="M236 780 L236 268 C236 268 300 330 400 412 C460 460 500 492 512 502 C524 492 564 460 624 412 C724 330 788 268 788 268 L788 780" stroke="#fff" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="44" height="44" viewBox="0 0 1024 1024"><defs><linearGradient id="g5" x1="120" y1="80" x2="904" y2="944" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22D3EE"/><stop offset=".55" stop-color="#3B82F6"/><stop offset="1" stop-color="#6D28D9"/></linearGradient></defs><rect width="1024" height="1024" rx="228" fill="url(#g5)"/><path d="M236 780 L236 268 C236 268 300 330 400 412 C460 460 500 492 512 502 C524 492 564 460 624 412 C724 330 788 268 788 268 L788 780" stroke="#fff" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="note">圆角 22.3%，最小 24px；<br/>禁止拉伸、描边、加投影。</div>
+    </div>
+  </div>
+
+  <div class="lightRow">
+    <svg viewBox="0 0 120 120" fill="none"><defs><linearGradient id="lg" x1="14" y1="22" x2="106" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0EA5E9"/><stop offset=".5" stop-color="#3B82F6"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><path d="M14 98 L14 26 C14 26 20 34 30 42 C42 52 52 60 60 68 C68 60 78 52 90 42 C100 34 106 26 106 26 L106 98" stroke="url(#lg)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="68" r="3.4" fill="#0B1020" opacity=".55"/></svg>
+    <div><div class="zh">铭澜</div><div class="en">MINGLAN</div></div>
+    <div class="sp"></div>
+    <div class="cap">LIGHT VERSION<br/>纸品 / 合同 / 名片</div>
+  </div>
+  <div class="foot">MINGLAN BRAND SYSTEM — V1.0 / 2026.11</div>
+</div></body></html>

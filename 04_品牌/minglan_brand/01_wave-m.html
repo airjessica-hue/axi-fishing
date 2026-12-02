@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1600px;height:1000px}
+  body{
+    background:#070B14;color:#fff;overflow:hidden;
+    font-family:"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .grid{position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:80px 80px;mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 72%);}
+  .glow{position:absolute;width:760px;height:760px;left:50%;top:46%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(56,189,248,.20) 0%,rgba(99,102,241,.12) 38%,transparent 68%);filter:blur(10px);}
+  .stage{position:relative;display:flex;align-items:center;gap:72px}
+  .mark{width:300px;height:300px;filter:drop-shadow(0 24px 60px rgba(56,189,248,.28))}
+  .type{display:flex;flex-direction:column;gap:18px}
+  .zh{font-family:"Hiragino Sans GB","PingFang SC",sans-serif;font-weight:600;font-size:132px;line-height:1;letter-spacing:.10em}
+  .en{font-weight:300;font-size:26px;letter-spacing:.46em;color:#9DB4E8}
+  .rule{width:420px;height:1px;background:linear-gradient(90deg,rgba(125,211,252,.9),rgba(167,139,250,.55),transparent);margin-top:6px}
+  .tag{font-size:12px;letter-spacing:.34em;color:#5B6B8C;font-weight:500;margin-top:4px}
+  .label{position:absolute;left:64px;top:56px;font-family:"SF Mono",Menlo,monospace;font-size:12px;letter-spacing:.28em;color:#4A5A7A;text-transform:uppercase}
+  .label b{color:#7D8FB3;font-weight:500}
+  .foot{position:absolute;left:64px;bottom:56px;font-family:"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.24em;color:#3D4B66}
+  .foot span{color:#5A6B8C}
+</style></head>
+<body>
+<div class="grid"></div><div class="glow"></div>
+<div class="label">01 — <b>WAVE MARK</b> / PRIMARY LOCKUP</div>
+<div class="stage">
+  <svg class="mark" viewBox="0 0 120 120" fill="none">
+    <defs>
+      <linearGradient id="g1" x1="14" y1="22" x2="106" y2="98" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7DD3FC"/><stop offset=".45" stop-color="#38BDF8"/>
+        <stop offset=".75" stop-color="#6366F1"/><stop offset="1" stop-color="#A78BFA"/>
+      </linearGradient>
+      <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="5"/>
+      </filter>
+    </defs>
+    <path d="M14 98 L14 26 C14 26 20 34 30 42 C42 52 52 60 60 68 C68 60 78 52 90 42 C100 34 106 26 106 26 L106 98"
+          stroke="url(#g1)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55" filter="url(#soft)"/>
+    <path d="M14 98 L14 26 C14 26 20 34 30 42 C42 52 52 60 60 68 C68 60 78 52 90 42 C100 34 106 26 106 26 L106 98"
+          stroke="url(#g1)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="60" cy="68" r="3.4" fill="#EAF6FF" opacity=".9"/>
+  </svg>
+  <div class="type">
+    <div class="zh">铭澜</div>
+    <div class="en">MINGLAN</div>
+    <div class="rule"></div>
+    <div class="tag">VERTICAL AI · KNOWLEDGE ENGINE</div>
+  </div>
+</div>
+<div class="foot">北京铭澜科技有限公司 &nbsp;<span>/</span>&nbsp; MINGLAN TECHNOLOGY CO., LTD.</div>
+</body></html>

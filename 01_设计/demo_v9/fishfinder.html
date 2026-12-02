@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿汐 · 鱼探读图课</title>
+<style>
+:root{--bg:#04121e;--ink:#eaf6ff;--ink2:#a9c2d4;--ink3:#6f8ba0;--tide:#2fd5ff;--green:#3df2a0;--amber:#ffc857;--red:#ff6b6b;--line:rgba(150,220,255,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#0b3348,#04121e 60%);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 60px}
+.kicker{font-size:10px;letter-spacing:.2em;color:var(--ink3);font-weight:800}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:13px}
+.tag{display:inline-block;font-size:9px;color:var(--amber);border:1px solid rgba(255,200,87,.35);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.grid{display:grid;grid-template-columns:1.45fr .85fr;gap:14px;margin-top:16px}
+.card{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:18px;padding:12px}
+.screen{position:relative;border-radius:10px;overflow:hidden;background:#020a12;border:1px solid rgba(120,220,255,.18)}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;font-size:9px;color:rgba(220,245,255,.75);padding:6px 8px;pointer-events:none;font-family:ui-monospace,Menlo}
+.menu{position:absolute;left:0;right:0;bottom:0;display:flex;gap:2px;background:rgba(2,10,18,.72);border-top:1px solid rgba(120,220,255,.16);padding:3px;font-size:8px;color:rgba(200,235,250,.7)}
+.menu span{flex:1;text-align:center;border-right:1px solid rgba(120,220,255,.1)}
+.dscale{position:absolute;left:4px;top:26px;bottom:24px;width:28px;font-size:8px;color:rgba(200,235,250,.65);font-family:ui-monospace,Menlo;pointer-events:none}
+.dscale b{position:absolute;left:0;transform:translateY(-50%);font-weight:500}
+.ctrl{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:10px;color:var(--ink3);display:block;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--tide)}
+select{width:100%;background:#0a2233;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px;font-size:11px}
+.scen{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.scen button{font-size:10px;color:var(--ink2);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:5px 9px;cursor:pointer}
+.scen button.on{color:#04121e;background:var(--tide);border-color:var(--tide);font-weight:800}
+.q{font-size:14px;line-height:1.6;margin:8px 0 10px}
+.opt{display:block;width:100%;text-align:left;font-size:12px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:9px;margin-top:6px;cursor:pointer}
+.opt:hover{border-color:rgba(47,213,255,.5)}
+.opt.ok{border-color:var(--green);background:rgba(61,242,160,.1)}
+.opt.bad{border-color:var(--red);background:rgba(255,107,107,.1)}
+.exp{font-size:11px;color:var(--ink2);line-height:1.6;margin-top:10px;display:none}
+.exp.show{display:block}
+.score{font-size:11px;color:var(--tide);font-weight:800}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:9px;color:var(--ink3);margin-top:8px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+.note{font-size:9.5px;color:var(--ink3);margin-top:10px;line-height:1.6}
+.video-wrap{position:relative;width:100%;max-width:760px;aspect-ratio:16/9;margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%}
+.chapters{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chapters span{font-size:9.5px;color:var(--ink2);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+.chapters b{color:var(--tide);font-family:ui-monospace,Menlo}
+.anno-wrap{position:relative;max-width:420px;margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+.anno-wrap img{display:block;width:100%}
+.anno-wrap .hot{position:absolute;transform:translate(-50%,-50%);font-size:8.5px;color:#04121e;background:rgba(255,200,87,.92);border-radius:999px;padding:2px 6px;white-space:nowrap;font-weight:800}
+.real-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+.real{display:block;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.real img{width:100%;height:110px;object-fit:cover;display:block;filter:saturate(.9)}
+.real b{display:block;font-size:10.5px;padding:7px 8px 2px}
+.real span{display:block;font-size:8.5px;color:var(--ink3);padding:0 8px 8px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.video-wrap{position:relative;width:100%;max-width:760px;aspect-ratio:16/9;margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%}
+.chapters{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chapters span{font-size:9.5px;color:var(--ink2);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+.chapters b{color:var(--tide);font-family:ui-monospace,Menlo}
+.anno-wrap{position:relative;max-width:420px;margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+.anno-wrap img{display:block;width:100%}
+.anno-wrap .hot{position:absolute;transform:translate(-50%,-50%);font-size:8.5px;color:#04121e;background:rgba(255,200,87,.92);border-radius:999px;padding:2px 6px;white-space:nowrap;font-weight:800}
+.real-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">AXI · SONAR TRAINER v2</div>
+  <h1>鱼探读图课 <span class="tag">强度仿真 · 非真机</span></h1>
+  <div class="sub">噪点、色阶、底回波、鱼拱、跃层、船速拖影。先在这里看熟，再上真机。</div>
+  <div class="note" style="margin-top:6px"><a href="sonar_brands.html" style="color:var(--tide);font-weight:800">→ 打开品牌实拍课（Garmin/Lowrance/Simrad/Raymarine）</a></div>
+  <div class="note" style="margin-top:6px;color:#ffc857">本页只练 2D 声纳。下扫/侧扫/3D/实时前扫是不同读法，见 <b>45_鱼探品牌与用法</b>。</div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="screen">
+        <canvas id="sonar" width="760" height="440"></canvas>
+        <div class="hud"><span id="hudL">SONAR · 200kHz</span><span id="hudR">15.2m · 18.4°C</span></div>
+        <div class="dscale" id="dscale"></div>
+        <div class="menu"><span>GAIN</span><span>RANGE</span><span>PALETTE</span><span>SPEED</span><span id="pauseBtn" style="cursor:pointer;color:#2fd5ff">PAUSE</span></div>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#ffb347"></i>底部</span>
+        <span><i class="dot" style="background:#eaf6ff"></i>鱼</span>
+        <span><i class="dot" style="background:#9b8cff"></i>饵鱼群</span>
+        <span><i class="dot" style="background:#3df2a0"></i>跃层</span>
+      </div>
+      <div class="scen" id="scen"></div>
+      <div class="ctrl">
+        <div><label>增益 <b id="gv">60</b></label><input id="gain" type="range" min="20" max="100" value="60"></div>
+        <div><label>频率 / 波束</label><select id="freq"><option value="200">200 kHz · 窄波束</option><option value="83">83 kHz · 宽波束</option></select></div>
+        <div><label>船速 <b id="sv">1.0x</b></label><input id="speed" type="range" min="0" max="30" value="10"></div>
+        <div><label>量程</label><select id="range"><option value="20">0–20 m</option><option value="50" selected>0–50 m</option><option value="100">0–100 m</option></select></div>
+        <div><label>色阶</label><select id="pal"><option value="blue">蓝白 · 常用</option><option value="brown">棕橙 · 传统</option><option value="gray">黑白 · 高对比</option></select></div>
+        <div><label>船速影响</label><select id="beam"><option value="1">正常</option><option value="1.4">慢速 · 拱更短</option><option value="0.7">快速 · 拱拉长</option></select></div>
+      </div>
+      <div class="note">合成声纳强度图：近似底回波、鱼拱、饵鱼、跃层、噪声，但不是真实设备的声学方程。真实回波受安装、船速、底质、波束角影响。</div>
+    </div>
+
+    <div class="card">
+      <div class="score" id="score">得分 0 / 0</div>
+      <div class="q" id="q">加载中…</div>
+      <div id="opts"></div>
+      <div class="exp" id="exp"></div>
+      <div class="note" style="margin-top:14px">读图顺序：先看底（深度/硬软/起伏）→ 再看鱼（拱形/离底/大小）→ 再看饵鱼群 → 最后看跃层/噪声。</div>
+      <button class="opt" id="next" style="text-align:center;margin-top:12px;border-color:rgba(47,213,255,.4);color:var(--tide)">下一题</button>
+    </div>
+    <h2 style="font-size:18px;margin:26px 0 4px">真实图库</h2>
+  <div class="sub" style="font-size:12px">这些是真实设备/声纳图，不是模拟器生成；授权见图下。</div>
+  <div class="real-grid">
+    <a class="real" href="screens_v9/real_garmin_2d.jpg" target="_blank"><img src="screens_v9/real_garmin_2d.jpg"><b>Garmin 2D 实拍帧</b><span>10.8m · 底部/鱼讯 · B站截帧</span></a>
+    <a class="real" href="screens_v9/real_fishfinder_1.jpg" target="_blank"><img src="screens_v9/real_fishfinder_1.jpg"><b>Lowrance 海图/鱼探屏</b><span>海图视图，不是 2D 声纳 · CC0</span></a>
+    <a class="real" href="screens_v9/real_echosounder_plos.png" target="_blank"><img src="screens_v9/real_echosounder_plos.png"><b>科学声纳：鱼群/大鱼</b><span>红色强度图 · CC BY 4.0</span></a>
+    <a class="real" href="screens_v9/real_side_scan.jpg" target="_blank"><img src="screens_v9/real_side_scan.jpg"><b>侧扫：海底/沉船</b><span>左右条带、中央盲区 · CC BY 4.0</span></a>
+    <a class="real" href="screens_v9/real_echogram_1972.jpg" target="_blank"><img src="screens_v9/real_echogram_1972.jpg"><b>1972 回波图：散射层</b><span>0–55m，昼夜迁移 · 无限制</span></a>
+  </div>
+</div>
+</div>
+<script>
+const cv=document.getElementById('sonar'),ctx=cv.getContext('2d');
+const W=cv.width,H=cv.height,IW=320,IH=190;
+const off=document.createElement('canvas');off.width=IW;off.height=IH;const octx=off.getContext('2d');
+const img=octx.createImageData(IW,IH);const pix=new Uint32Array(img.data.buffer);
+let t=0,gain=60,freq=200,speed=1,depthRange=50,pal='blue',beam=1,scenario='reef',paused=false;
+const SCEN={
+  reef:{name:'礁石区',bottom:'rock',fish:7,bait:false,therm:false,structure:true,noise:.05},
+  sand:{name:'沙底',bottom:'sand',fish:2,bait:false,therm:false,structure:false,noise:.04},
+  school:{name:'鱼群',bottom:'sand',fish:10,bait:true,therm:false,structure:false,noise:.04},
+  single:{name:'单鱼',bottom:'mud',fish:1,bait:false,therm:false,structure:false,noise:.03},
+  therm:{name:'温跃层',bottom:'mud',fish:3,bait:false,therm:true,structure:false,noise:.04},
+  noise:{name:'假回波',bottom:'rock',fish:2,bait:false,therm:false,structure:false,noise:.16},
+  mixed:{name:'混合',bottom:'rock',fish:6,bait:true,therm:true,structure:true,noise:.07}
+};
+const QUIZ={
+  reef:{q:'礁石区的鱼探画面，最典型的结构特征是什么？',opts:['底部回波厚、硬，起伏大，常有向上的尖峰','底部是一条细直线','底部上方有一条平行亮线','整屏均匀雪花'],a:0,e:'礁石/硬底回波强、厚，边缘起伏；沙泥底回波细而平。'},
+  sand:{q:'沙底的回波通常是什么样？',opts:['细、平、弱，底线上方干净','厚而硬，起伏大','一条水平亮线','大片红块'],a:0,e:'沙底对声波反射弱，底回波细；泥底更弱，硬底更强。'},
+  school:{q:'一团密集的小点/云状回波，最可能是什么？',opts:['饵鱼群','温跃层','水草','船底'],a:0,e:'饵鱼群呈云状、点状密集；大鱼群有时呈“球”或“柱”。'},
+  single:{q:'一条从左上到右下的弧形回波，通常是什么？',opts:['单条鱼','底部','温跃层','螺旋桨'],a:0,e:'单鱼在船经过时形成拱形/弧形；鱼越大、越近，弧越粗。'},
+  therm:{q:'底部上方一条横贯屏幕的细亮线，最可能是什么？',opts:['温跃层/密度跃层','大鱼','礁石','渔网'],a:0,e:'跃层会反射声波，形成水平细线；不是鱼，也不一定影响作钓。'},
+  noise:{q:'增益开太大时，整屏出现均匀雪花，应该怎么处理？',opts:['降低增益，直到噪声消失但底部仍清晰','继续加大增益','关掉鱼探','换频率到 83kHz'],a:0,e:'增益过高会把水和微气泡都放大；以“底部清晰、少量噪声”为准。'},
+  mixed:{q:'同时看到礁石底、饵鱼云和下方大鱼，先打哪里？',opts:['先打饵鱼云下方/边缘','直接砸礁石缝','打水面','关掉鱼探'],a:0,e:'饵鱼群下方常有大鱼；先搜饵鱼云下缘，别直接砸结构。'}
+};
+const PAL={
+  blue:[[2,6,12],[4,20,36],[8,44,66],[12,80,100],[30,130,140],[120,210,200],[240,255,250]],
+  brown:[[4,4,4],[28,14,6],[70,34,10],[130,70,18],[200,120,30],[245,190,90],[255,250,220]],
+  gray:[[0,0,0],[20,20,20],[55,55,55],[100,100,100],[170,170,170],[225,225,225],[255,255,255]]
+};
+const cache={};
+function lut(name){if(cache[name])return cache[name];const p=PAL[name],a=new Uint32Array(256);for(let i=0;i<256;i++){const f=i/255*(p.length-1),j=Math.min(p.length-2,Math.floor(f)),u=f-j;const c=[0,1,2].map(k=>Math.round(p[j][k]*(1-u)+p[j+1][k]*u));a[i]=(255<<24)|(c[2]<<16)|(c[1]<<8)|c[0];}return cache[name]=a;}
+const scenBox=document.getElementById('scen');
+Object.entries(SCEN).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v.name;b.dataset.k=k;b.onclick=()=>setScen(k);scenBox.appendChild(b);});
+function setScen(k){scenario=k;t=0;document.querySelectorAll('.scen button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));ask();}
+function bottomAt(time){
+  const s=SCEN[scenario];const base=depthRange*(.55+Math.sin(time*.5)*.04);
+  if(s.bottom==='rock')return base+Math.sin(time*2.1)*depthRange*.08+Math.sin(time*5.7)*depthRange*.03;
+  if(s.bottom==='sand')return base+Math.sin(time*.7)*depthRange*.01;
+  return base+Math.sin(time*.5)*depthRange*.02;
+}
+const fishes=[];
+function fishAt(i,time){
+  const s=SCEN[scenario];const dur=2.2*beam;const cycle=6.5;
+  const ph=((time/cycle)+i*0.17)%1;if(ph>0.55)return null;
+  const u=(ph/0.55)*2-1; // -1..1
+  const depth=depthRange*(.22+(i%5)*.08)+u*u*depthRange*.05;
+  const strength=Math.exp(-u*u*2.2)*(.55+.25*Math.sin(i*2.3));
+  return {depth,strength,u};
+}
+function render(){
+  if(!paused)t+=0.016*speed;
+  const L=lut(pal);const s=SCEN[scenario];const nz=s.noise*(gain/60);
+  const g=gain/60;
+  for(let x=0;x<IW;x++){
+    const time=t-(IW-x)*0.035/beam;
+    const bd=bottomAt(time);
+    const thick=s.bottom==='rock'?depthRange*.035:depthRange*.02;
+    for(let y=0;y<IH;y++){
+      const d=y/IH*depthRange;
+      let v=0;
+      // bottom echo + sub-bottom
+      v+=Math.exp(-Math.pow((d-bd)/thick,2))*(s.bottom==='rock'?1:.72);
+      v+=.28*Math.exp(-Math.pow((d-bd-thick*2)/(thick*1.8),2));
+      // surface clutter
+      if(d<depthRange*.05)v+=Math.random()*.22;
+      // thermocline
+      if(s.therm)v+=.30*Math.exp(-Math.pow((d-depthRange*.30)/(depthRange*.012),2));
+      // bait cloud
+      if(s.bait){const c=depthRange*.24;const spread=depthRange*.05;v+=Math.exp(-Math.pow((d-c)/spread,2))*.22*(.5+Math.random()*.6);}
+      // fish arches
+      for(let i=0;i<s.fish;i++){const f=fishAt(i,time);if(!f)continue;const fw=depthRange*.018+f.strength*depthRange*.012;v+=f.strength*Math.exp(-Math.pow((d-f.depth)/fw,2));}
+      // structure spikes
+      if(s.structure&&Math.sin(time*1.7)>.72)v+=.5*Math.exp(-Math.pow((d-(bd-depthRange*.04))/(depthRange*.012),2));
+      v*=g;v+=(Math.random()-.5)*nz;
+      v=Math.max(0,Math.min(1,v));
+      pix[y*IW+x]=L[Math.min(255,Math.max(0,Math.round(v*255)))];
+    }
+  }
+  octx.putImageData(img,0,0);
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(off,0,0,W,H);
+  // HUD
+  document.getElementById('hudL').textContent=`SONAR · ${freq}kHz · ${SCEN[scenario].name}`;
+  document.getElementById('hudR').textContent=`${bottomAt(t).toFixed(1)}m · 18.4°C`;
+  requestAnimationFrame(render);
+}
+let score=0,answered=0,current=null;
+function ask(){
+  current=QUIZ[scenario];document.getElementById('q').textContent=current.q;
+  const box=document.getElementById('opts');box.innerHTML='';
+  current.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>answer(i,b);box.appendChild(b);});
+  const e=document.getElementById('exp');e.className='exp';e.textContent='';
+}
+function answer(i,btn){
+  if(btn.disabled)return;const opts=[...document.querySelectorAll('.opt')];opts.forEach(b=>b.disabled=true);
+  const ok=i===current.a;btn.classList.add(ok?'ok':'bad');if(!ok)opts[current.a].classList.add('ok');
+  answered++;if(ok)score++;document.getElementById('score').textContent=`得分 ${score} / ${answered}`;
+  const e=document.getElementById('exp');e.textContent=current.e;e.classList.add('show');
+}
+document.getElementById('gain').oninput=e=>{gain=+e.target.value;document.getElementById('gv').textContent=gain;};
+document.getElementById('freq').onchange=e=>freq=+e.target.value;
+document.getElementById('speed').oninput=e=>{speed=+e.target.value/10;document.getElementById('sv').textContent=speed.toFixed(1)+'x';};
+document.getElementById('range').onchange=e=>{depthRange=+e.target.value;updateScale();};
+document.getElementById('pal').onchange=e=>pal=e.target.value;
+document.getElementById('beam').onchange=e=>beam=+e.target.value;
+function updateScale(){const el=document.getElementById('dscale');if(!el)return;el.innerHTML='';for(let d=0;d<=depthRange;d+=Math.max(5,Math.round(depthRange/5))){const b=document.createElement('b');b.style.top=(d/depthRange*100)+'%';b.textContent=d+'m';el.appendChild(b);}}
+function togglePause(){paused=!paused;document.getElementById('pauseBtn').textContent=paused?'RESUME':'PAUSE';}
+document.getElementById('pauseBtn').onclick=togglePause;
+const keys=Object.keys(SCEN);let qi=0;
+document.getElementById('next').onclick=()=>{qi=(qi+1)%keys.length;setScen(keys[qi]);};
+setScen('reef');updateScale();render();
+</script>
+</body>
+</html>

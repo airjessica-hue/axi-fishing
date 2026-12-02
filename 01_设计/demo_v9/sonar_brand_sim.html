@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿汐 · 品牌鱼探模拟课</title>
+<style>
+:root{--bg:#04121e;--ink:#eaf6ff;--ink2:#a9c2d4;--ink3:#6f8ba0;--tide:#2fd5ff;--line:rgba(150,220,255,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#0b3348,#04121e 60%);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 60px}
+.kicker{font-size:10px;letter-spacing:.2em;color:var(--ink3);font-weight:800}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:13px;line-height:1.6}
+.brands{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.brands button{font-size:11px;color:var(--ink2);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}
+.brands button.on{background:var(--tide);color:#04121e;border-color:var(--tide);font-weight:800}
+.refs{display:flex;gap:10px;align-items:center;margin-top:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:8px}
+.refs img{width:150px;height:84px;object-fit:cover;border-radius:6px;border:1px solid rgba(255,255,255,.15);flex:none}
+.refs div{font-size:9.5px;color:var(--ink3);line-height:1.6}
+.grid{display:grid;grid-template-columns:1.45fr .85fr;gap:14px;margin-top:14px}
+.card{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:18px;padding:12px}
+.device{border-radius:16px;padding:10px 12px 12px;background:#1a1d20;box-shadow:0 20px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06)}
+.device .top{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#9aa6ad;padding:2px 4px 8px;letter-spacing:.12em}
+.device .top b{font-size:12px;color:#dfe7eb;letter-spacing:.18em}
+.screen{position:relative;border-radius:8px;overflow:hidden;background:#000;border:2px solid #060808}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:7px 9px;font-family:ui-monospace,Menlo;pointer-events:none}
+.hud .big{font-size:26px;font-weight:900;line-height:1}
+.hud .sm{font-size:9px;opacity:.85}
+.menu{position:absolute;left:0;right:0;bottom:0;display:flex;gap:2px;padding:3px;font-size:8px;border-top:1px solid rgba(255,255,255,.15)}
+.menu span{flex:1;text-align:center;padding:2px 0}
+.ctrl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+label{font-size:10px;color:var(--ink3);display:block;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--tide)}
+select{width:100%;background:#0a2233;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px;font-size:11px}
+.scen{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.scen button{font-size:10px;color:var(--ink2);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:5px 9px;cursor:pointer}
+.scen button.on{color:#04121e;background:var(--tide);border-color:var(--tide);font-weight:800}
+.note{font-size:9.5px;color:var(--ink3);margin-top:10px;line-height:1.6}
+.q{font-size:14px;line-height:1.6;margin:8px 0 10px}
+.opt{display:block;width:100%;text-align:left;font-size:12px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:9px;margin-top:6px;cursor:pointer}
+.opt.ok{border-color:#3df2a0;background:rgba(61,242,160,.1)}
+.opt.bad{border-color:#ff6b6b;background:rgba(255,107,107,.1)}
+.exp{font-size:11px;color:var(--ink2);line-height:1.6;margin-top:10px;display:none}
+.exp.show{display:block}
+.score{font-size:11px;color:var(--tide);font-weight:800}
+/* brand skins */
+.device.garmin{background:#24272b}.device.garmin .menu{background:rgba(2,8,20,.75);color:#dfe9ff}
+.device.lowrance{background:#d9d9d4}.device.lowrance .top{color:#333}.device.lowrance .top b{color:#111}.device.lowrance .screen{border-color:#222}.device.lowrance .menu{background:#f2f2ec;color:#222;border-top-color:#bbb}
+.device.humminbird{background:#1b1f22}.device.humminbird .menu{background:rgba(0,10,18,.8);color:#8fe8ff}
+.device.simrad{background:#101214}.device.simrad .menu{background:rgba(0,0,0,.8);color:#b9ffcf}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">AXI · BRAND SONAR LAB</div>
+  <h1>品牌鱼探模拟课</h1>
+  <div class="sub">选品牌，界面就换成那台机器的视觉；调增益/量程/频率，画面跟着变，再出题。</div>
+  <div class="note" style="color:#ffc857">这是按品牌视觉做的教学模拟，不是官方软件；菜单名以真机/固件为准。</div>
+
+  <div class="brands" id="brands"></div>
+  <div class="refs" id="refs"></div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="device garmin" id="device">
+        <div class="top"><span id="brandTag">GARMIN</span><b id="modelTag">STRIKER</b><span id="srcTag">SIM</span></div>
+        <div class="screen">
+          <canvas id="sonar" width="760" height="440"></canvas>
+          <div class="hud" id="hud"></div>
+          <div class="menu" id="menu"></div>
+        </div>
+      </div>
+      <div class="scen" id="scen"></div>
+      <div class="ctrl">
+        <div><label>增益 <b id="gv">60</b></label><input id="gain" type="range" min="20" max="100" value="60"></div>
+        <div><label>量程</label><select id="range"><option value="20">0–20 m</option><option value="50" selected>0–50 m</option><option value="100">0–100 m</option></select></div>
+        <div><label>频率</label><select id="freq"><option value="200">200 kHz</option><option value="83">83 kHz</option></select></div>
+        <div><label>自动增益</label><select id="auto"><option value="1">Auto</option><option value="0">Manual</option></select></div>
+      </div>
+      <div class="note" id="brandNote">Garmin：Pages → Sonar；Gain 先 Auto 再微调；200kHz 看细节。</div>
+    </div>
+
+    <div class="card">
+      <div class="score" id="score">得分 0 / 0</div>
+      <div class="q" id="q">加载中…</div>
+      <div id="opts"></div>
+      <div class="exp" id="exp"></div>
+      <button class="opt" id="next" style="text-align:center;margin-top:12px;color:var(--tide);border-color:rgba(47,213,255,.4)">下一题</button>
+      <div class="note" style="margin-top:14px">先看底 → 再看鱼 → 再看饵鱼/跃层/噪声。每个品牌只换视觉，读图顺序不变。</div>
+    </div>
+  </div>
+</div>
+<script>
+const cv=document.getElementById('sonar'),ctx=cv.getContext('2d');
+const W=cv.width,H=cv.height,IW=600,IH=340;
+const off=document.createElement('canvas');off.width=IW;off.height=IH;const octx=off.getContext('2d');
+const img=octx.createImageData(IW,IH);const pix=new Uint32Array(img.data.buffer);
+let brand='garmin',scenario='reef',t=0,gain=60,freq=200,depthRange=50,auto=true;
+
+const BRANDS={
+ garmin:{name:'Garmin',model:'STRIKER',cls:'garmin',bg:'#0b2a8a',speed:.8,contrast:1.1,
+  palette:[[8,20,80],[20,60,180],[40,110,220],[190,220,255],[255,170,60],[255,90,20]],
+  hudL:'<div class="big">{{DEPTH}}<span style="font-size:12px">m</span></div><div class="sm">CHIRP 200kHz</div>',
+  menu:['SONAR','RANGE','GAIN','FREQ','MENU'],
+  note:'Garmin：Pages → Sonar；Gain 先 Auto 再微调；200kHz 看细节，83kHz 搜范围。'},
+ lowrance:{name:'Lowrance',model:'HOOK',cls:'lowrance',bg:'#f6f6f0',speed:1.25,contrast:1.6,
+  palette:[[245,245,244],[147,145,149],[94,94,94],[244,230,17],[236,159,21],[45,44,42]],
+  hudL:'<div class="big" style="color:#111">{{DEPTH}}<span style="font-size:12px">m</span></div><div class="sm" style="color:#333">AUTO SENSITIVITY</div>',
+  menu:['SONAR','AUTO','RANGE','FREQ','DOWNSCAN'],
+  note:'Lowrance：Pages → Sonar；Auto Sensitivity 默认开；白底容易过曝，灵敏度别拉满。'},
+ humminbird:{name:'Humminbird',model:'HELIX',cls:'humminbird',bg:'#021018',speed:1,contrast:1.2,
+  palette:[[0,0,0],[0,25,35],[0,70,85],[0,170,170],[170,255,220],[255,255,255]],
+  hudL:'<div class="big">{{DEPTH}}<span style="font-size:12px">m</span></div><div class="sm">VIEW: SONAR · 200kHz</div>',
+  menu:['VIEWS','SWITCHFIRE','SENS','SI RANGE','MENU'],
+  note:'Humminbird：Views → Sonar；SwitchFire Clear 看细节，Max 看大鱼；侧扫看两侧结构。'},
+ simrad:{name:'Simrad',model:'GO',cls:'simrad',bg:'#050505',speed:.9,contrast:1.3,
+  palette:[[54,50,53],[84,89,83],[58,144,195],[156,233,159],[238,244,239]],
+  hudL:'<div class="big">{{DEPTH}}<span style="font-size:12px">m</span></div><div class="sm">ECHOSOUNDER · AUTO GAIN</div>',
+  menu:['ECHO','AUTO','RANGE','SPLIT','MENU'],
+  note:'Simrad：Home → Echosounder；Gain 默认 Auto，可加偏移；深水鱼讯是小点，不是大拱。'}
+};
+
+const SCEN={
+ reef:{name:'礁石区',bottom:'rock',fish:7,bait:false,therm:false,structure:true,noise:.05},
+ sand:{name:'沙底',bottom:'sand',fish:2,bait:false,therm:false,structure:false,noise:.04},
+ school:{name:'鱼群',bottom:'sand',fish:10,bait:true,therm:false,structure:false,noise:.04},
+ single:{name:'单鱼',bottom:'mud',fish:1,bait:false,therm:false,structure:false,noise:.03},
+ therm:{name:'温跃层',bottom:'mud',fish:3,bait:false,therm:true,structure:false,noise:.04},
+ noise:{name:'假回波',bottom:'rock',fish:2,bait:false,therm:false,structure:false,noise:.16},
+ mixed:{name:'混合',bottom:'rock',fish:6,bait:true,therm:true,structure:true,noise:.07}
+};
+const QUIZ={
+ garmin:[
+  {q:'Garmin 屏上底部橙红、很厚，最可能是什么？',opts:['硬底/礁石','泥底','温跃层','鱼群'],a:0,e:'回波厚、亮、橙红＝硬底或礁石；泥底回波细而暗。'},
+  {q:'Gain 拉到 90，满屏雪花，应该？',opts:['降增益到底清晰','继续加','关声纳','换83kHz'],a:0,e:'以“底部清晰、少量噪声”为准，不是越高越好。'}
+ ],
+ lowrance:[
+  {q:'Lowrance 白底屏，Auto Sensitivity 关掉后最该看什么？',opts:['手动灵敏度是否过曝','只看深度','开侧扫','关机'],a:0,e:'白底容易过曝，先调灵敏度到底部有层次、鱼拱不糊。'},
+  {q:'白底上大拱形是什么？',opts:['鱼','石头','跃层','船底'],a:0,e:'拱形是鱼穿过波束的轨迹，越大/越近越粗。'}
+ ],
+ humminbird:[
+  {q:'Humminbird SwitchFire 的 Max 模式主要看什么？',opts:['大鱼/强回波','细微小鱼','水温','潮汐'],a:0,e:'Max 抑制弱回波，突出大鱼和强信号；Clear 保留细节。'},
+  {q:'侧扫图里一条长阴影，最可能是什么？',opts:['结构/沉船的影子','鱼群','温跃层','水面'],a:0,e:'侧扫靠阴影判断高度和结构，不是鱼拱。'}
+ ],
+ simrad:[
+  {q:'Simrad 深水 59.5m，鱼讯为什么是小点？',opts:['距离远、波束覆盖小','鱼太小','屏幕坏','增益低'],a:0,e:'深水目标回波弱、占屏小，常是红/绿小点，不一定成大拱。'},
+  {q:'Auto Gain 打开后还能做什么？',opts:['加正/负偏移','不能调','只能换频率','只能关机'],a:0,e:'Auto 是基准，仍可 +/- 偏移微调。'}
+ ]
+};
+
+const brandBox=document.getElementById('brands');
+Object.entries(BRANDS).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v.name;b.dataset.k=k;b.onclick=()=>setBrand(k);brandBox.appendChild(b);});
+const scenBox=document.getElementById('scen');
+Object.entries(SCEN).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v.name;b.dataset.k=k;b.onclick=()=>setScen(k);scenBox.appendChild(b);});
+
+function setBrand(k){
+ brand=k;const B=BRANDS[k];const d=document.getElementById('device');d.className='device '+B.cls;
+ document.getElementById('brandTag').textContent=B.name.toUpperCase();
+ document.getElementById('modelTag').textContent=B.model;
+ document.getElementById('hud').innerHTML=B.hudL;
+ document.getElementById('menu').innerHTML=B.menu.map(x=>`<span>${x}</span>`).join('');
+ document.getElementById('menu').style.color=B.cls==='lowrance'?'#222':'#cfe8f5';
+ document.getElementById('brandNote').textContent=B.note;
+ const refs=document.getElementById('refs');
+ refs.innerHTML = k==='garmin'?'<img src="screens_v9/real_garmin_2d.jpg"><div><b>写生参考</b><br>真图取色：深蓝底/白字/橙红底；运动：慢滚、鱼拱细长。</div>'
+  : k==='lowrance'?'<img src="screens_v9/real_lowrance_2d.jpg"><div><b>写生参考</b><br>真图取色：白底/高对比/黄橙底；运动：快滚、硬边。</div>'
+  : k==='simrad'?'<img src="screens_v9/real_simrad_2d.jpg"><div><b>写生参考</b><br>真图取色：黑底/绿红/右栏数字；运动：深水小点。</div>'
+  : '<div><b>写生参考</b><br>Humminbird 真图待补；先按青绿侧扫分屏画。</div>';
+ depthRange=k==='simrad'?100:50;const rs=document.getElementById('range');if(rs)rs.value=String(depthRange);
+ document.querySelectorAll('#brands button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ ask();
+}
+function setScen(k){scenario=k;t=0;document.querySelectorAll('#scen button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));}
+function bottomAt(time){const s=SCEN[scenario];const base=depthRange*(.55+Math.sin(time*.5)*.04);
+ if(s.bottom==='rock')return base+Math.sin(time*2.1)*depthRange*.08+Math.sin(time*5.7)*depthRange*.03;
+ if(s.bottom==='sand')return base+Math.sin(time*.7)*depthRange*.01;
+ return base+Math.sin(time*.5)*depthRange*.02;}
+function fishAt(i,time){const s=SCEN[scenario];if(!s.fish)return null;const ph=((time/6.5)+i*.17)%1;if(ph>.55)return null;const u=(ph/.55)*2-1;
+ return {depth:depthRange*(.22+(i%5)*.08)+u*u*depthRange*.05,strength:Math.exp(-u*u*2.2)*(.55+.25*Math.sin(i*2.3))};}
+const lutCache={};
+function lut(name){if(lutCache[name])return lutCache[name];const p=BRANDS[name].palette,a=new Uint32Array(256);
+ for(let i=0;i<256;i++){const f=i/255*(p.length-1),j=Math.min(p.length-2,Math.floor(f)),u=f-j;const c=[0,1,2].map(k=>Math.round(p[j][k]*(1-u)+p[j+1][k]*u));a[i]=(255<<24)|(c[2]<<16)|(c[1]<<8)|c[0];}return lutCache[name]=a;}
+function render(){
+ const B=BRANDS[brand];t+=.016*(B.speed||1);
+ const s=SCEN[scenario],L=lut(brand),nz=s.noise*(gain/60),g=(gain/60)*(B.contrast||1);
+ const low=brand==='lowrance';
+ for(let x=0;x<IW;x++){
+  const time=t-(IW-x)*.035,bd=bottomAt(time),thick=s.bottom==='rock'?depthRange*.035:depthRange*.02;
+  for(let y=0;y<IH;y++){
+   const d=y/IH*depthRange;let v=0;
+   v+=Math.exp(-Math.pow((d-bd)/thick,2))*(s.bottom==='rock'?1:.72);
+   v+=.28*Math.exp(-Math.pow((d-bd-thick*2)/(thick*1.8),2));
+   if(d<depthRange*.05)v+=Math.random()*.2;
+   if(s.therm)v+=.28*Math.exp(-Math.pow((d-depthRange*.30)/(depthRange*.012),2));
+   if(s.bait){const c=depthRange*.24,sp=depthRange*.05;v+=Math.exp(-Math.pow((d-c)/sp,2))*.2*(.5+Math.random()*.6);}
+   for(let i=0;i<s.fish;i++){const f=fishAt(i,time);if(!f)continue;const fw=depthRange*.018+f.strength*depthRange*.012;v+=f.strength*Math.exp(-Math.pow((d-f.depth)/fw,2));}
+   if(s.structure&&Math.sin(time*1.7)>.72)v+=.45*Math.exp(-Math.pow((d-(bd-depthRange*.04))/(depthRange*.012),2));
+   v*=g;v+=(Math.random()-.5)*nz;v=Math.max(0,Math.min(1,v));
+   // Lowrance low intensity -> white, so invert mapping a little
+   if(low)v=Math.max(0,Math.min(1,v*.9+.1));
+   pix[y*IW+x]=L[Math.min(255,Math.max(0,Math.round(v*255)))];
+  }
+ }
+ octx.putImageData(img,0,0);ctx.imageSmoothingEnabled=false;
+ // side panel for humminbird
+ if(brand==='humminbird'){
+  const sw=Math.floor(W*.26);ctx.drawImage(off,0,0,W-sw,H,0,0,W-sw,H);
+  ctx.fillStyle='#021820';ctx.fillRect(W-sw,0,sw,H);
+  for(let y=0;y<H;y++){const v=.5+.5*Math.sin(y*.08+t*2);ctx.fillStyle=`rgba(0,${180+v*60},${160+v*50},.55)`;ctx.fillRect(W-sw+10,y,sw-20,1);}
+  ctx.strokeStyle='rgba(140,240,255,.4)';ctx.beginPath();ctx.moveTo(W-sw,0);ctx.lineTo(W-sw,H);ctx.stroke();
+ }else ctx.drawImage(off,0,0,W,H);
+ // Simrad right numeric panel
+ if(brand==='simrad'){
+  const sw=130;ctx.fillStyle='rgba(0,0,0,.78)';ctx.fillRect(W-sw,46,sw,H-46);
+  ctx.fillStyle='#b9ffcf';ctx.font='11px ui-monospace,Menlo';ctx.fillText('DEPTH',W-sw+10,24);ctx.fillText('59.5 m',W-sw+10,42);
+  ctx.fillText('TEMP',W-sw+10,70);ctx.fillText('18.4 C',W-sw+10,88);ctx.fillText('SPEED',W-sw+10,116);ctx.fillText('2.6 kn',W-sw+10,134);
+ }
+ document.getElementById('hud').innerHTML=BRANDS[brand].hudL.replace('{{DEPTH}}',bottomAt(t).toFixed(1));
+ requestAnimationFrame(render);
+}
+let score=0,answered=0,current=null,qi=0;
+function ask(){const list=QUIZ[brand];current=list[qi%list.length];document.getElementById('q').textContent=current.q;const box=document.getElementById('opts');box.innerHTML='';
+ current.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>answer(i,b);box.appendChild(b);});
+ const e=document.getElementById('exp');e.className='exp';e.textContent='';}
+function answer(i,btn){if(btn.disabled)return;const opts=[...document.querySelectorAll('.opt')];opts.forEach(b=>b.disabled=true);const ok=i===current.a;btn.classList.add(ok?'ok':'bad');if(!ok)opts[current.a].classList.add('ok');answered++;if(ok)score++;document.getElementById('score').textContent=`得分 ${score} / ${answered}`;const e=document.getElementById('exp');e.textContent=current.e;e.classList.add('show');}
+document.getElementById('gain').oninput=e=>{gain=+e.target.value;document.getElementById('gv').textContent=gain;};
+document.getElementById('range').onchange=e=>depthRange=+e.target.value;
+document.getElementById('freq').onchange=e=>freq=+e.target.value;
+document.getElementById('auto').onchange=e=>{auto=e.target.value==='1';};
+document.getElementById('next').onclick=()=>{qi++;ask();};
+const qs=new URLSearchParams(location.search);const b0=qs.get('brand');setBrand(BRANDS[b0]?b0:'garmin');setScen('reef');render();
+</script>
+</body>
+</html>

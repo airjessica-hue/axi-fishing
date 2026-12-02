@@ -1,0 +1,110 @@
+[
+  {
+    "id": "sonar.real.structurescan3d",
+    "file": "screens_v9/real_structurescan_3d.jpg",
+    "type": "structurescan_3d",
+    "title": "Lowrance/Simrad StructureScan 3D 实拍",
+    "features": [
+      "左侧3D地形",
+      "右侧2D/下扫分屏",
+      "21.4ft 深度",
+      "白/蓝点云",
+      "航迹线"
+    ],
+    "teach": [
+      "3D看地形/航道壁，不判鱼种",
+      "3D与2D可同屏",
+      "点云密度受船速/量程影响"
+    ],
+    "source": "Power & Motoryacht / Cpanbo 公开图，版权归原作者，仅内部教学"
+  },
+  {
+    "id": "sonar.real.garmin.2d",
+    "file": "screens_v9/real_garmin_2d.jpg",
+    "type": "recreational_2d_sonar",
+    "title": "Garmin 7CV 2D 实拍帧",
+    "features": [
+      "10.8m 深度",
+      "蓝色水面",
+      "底部橙红强回波",
+      "底部上方鱼讯",
+      "CHIRP 200kHz 自动放大"
+    ],
+    "teach": [
+      "真实 2D 屏：右侧最新、左侧历史",
+      "鱼讯是亮斑/短拱，不是图标",
+      "底越硬越亮越厚"
+    ],
+    "source": "Bilibili BV1ik4y1m7w4 截帧；版权归原作者，仅内部教学标注，不对外分发"
+  },
+  {
+    "id": "sonar.real.lowrance.chart",
+    "file": "screens_v9/real_fishfinder_1.jpg",
+    "type": "chartplotter",
+    "title": "Lowrance 海图/鱼探屏",
+    "features": [
+      "海图等深线",
+      "17m 标记",
+      "航速 SOG 0.1kn",
+      "经纬度"
+    ],
+    "teach": [
+      "这是海图视图，不是 2D 声纳瀑布",
+      "看点深/等深线/标记，不是鱼拱"
+    ],
+    "source": "CC0 · Peter Southwood · Wikimedia Commons"
+  },
+  {
+    "id": "sonar.real.plos.school",
+    "file": "screens_v9/real_echosounder_plos.png",
+    "type": "scientific_echosounder",
+    "title": "科学回声探测：鱼群与大鱼",
+    "features": [
+      "红色强度",
+      "School of mid-size fish",
+      "Large fish",
+      "10–50m 深度"
+    ],
+    "teach": [
+      "群呈云/球状",
+      "大鱼为离散亮点",
+      "科学声纳色阶与休闲鱼探不同"
+    ],
+    "source": "CC BY 4.0 · Jan Sundberg · PLOS ONE 10.1371/journal.pone.0275978.g010"
+  },
+  {
+    "id": "sonar.real.sidescan",
+    "file": "screens_v9/real_side_scan.jpg",
+    "type": "side_scan",
+    "title": "侧扫声纳瀑布：海底/沉船",
+    "features": [
+      "左右条带",
+      "强反射亮黄",
+      "中央盲区",
+      "距离刻度"
+    ],
+    "teach": [
+      "侧扫看结构/沉船/礁盘",
+      "中央黑带是船下盲区",
+      "不是 2D 鱼拱"
+    ],
+    "source": "CC BY 4.0 · ATSB / ABIS Chris Beerens, RAN · Wikimedia Commons"
+  },
+  {
+    "id": "sonar.real.echogram1972",
+    "file": "screens_v9/real_echogram_1972.jpg",
+    "type": "historical_echogram",
+    "title": "1972 年声纳回波图：散射层",
+    "features": [
+      "0–55m 深度",
+      "散射层昼夜迁移",
+      "三个时段 2030/1700/0830"
+    ],
+    "teach": [
+      "散射层不是鱼群",
+      "昼夜垂直迁移",
+      "读图要看时间和深度轴"
+    ],
+    "source": "No restrictions · California Fish and Game"
+  }
+]

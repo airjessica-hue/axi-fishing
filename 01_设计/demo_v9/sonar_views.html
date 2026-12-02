@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿汐 · 鱼探视图课</title>
+<style>
+:root{--bg:#04121e;--ink:#eaf6ff;--ink2:#a9c2d4;--ink3:#6f8ba0;--tide:#2fd5ff;--line:rgba(150,220,255,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#0b3348,#04121e 60%);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 60px}
+.kicker{font-size:10px;letter-spacing:.2em;color:var(--ink3);font-weight:800}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:13px;line-height:1.6}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tabs button{font-size:10.5px;color:var(--ink2);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer}
+.tabs button.on{background:var(--tide);color:#04121e;border-color:var(--tide);font-weight:800}
+.grid{display:grid;grid-template-columns:1.45fr .85fr;gap:14px;margin-top:14px}
+.card{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:18px;padding:12px}
+.screen{border-radius:12px;overflow:hidden;background:#020a12;border:1px solid rgba(120,220,255,.18);position:relative}
+canvas{display:block;width:100%;height:auto}
+.badge{position:absolute;left:10px;top:8px;font-size:9px;color:#04121e;background:var(--tide);border-radius:999px;padding:3px 8px;font-weight:800}
+.note{font-size:9.5px;color:var(--ink3);line-height:1.6;margin-top:10px}
+.q{font-size:14px;line-height:1.6;margin:8px 0 10px}
+.opt{display:block;width:100%;text-align:left;font-size:12px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:9px;margin-top:6px;cursor:pointer}
+.opt.ok{border-color:#3df2a0;background:rgba(61,242,160,.1)}
+.opt.bad{border-color:#ff6b6b;background:rgba(255,107,107,.1)}
+.exp{font-size:11px;color:var(--ink2);line-height:1.6;margin-top:10px;display:none}
+.exp.show{display:block}
+.score{font-size:11px;color:var(--tide);font-weight:800}
+.how{font-size:11px;color:var(--ink2);line-height:1.7;margin-top:8px}
+.how b{color:var(--ink)}
+.refbox{margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#020a12}
+.refbox img{display:block;width:100%;max-height:150px;object-fit:cover}
+.refbox span{display:block;font-size:8.5px;color:var(--ink3);padding:5px 7px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">AXI · SONAR VIEWS</div>
+  <h1>鱼探视图课</h1>
+  <div class="sub">2D、下扫、侧扫、3D、实时前扫、断面：不是换色，是不同成像方式。</div>
+  <div class="tabs" id="tabs"></div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="screen"><canvas id="cv" width="760" height="420"></canvas><div class="badge" id="badge">2D 声纳</div></div>
+      <div class="how" id="how"></div>
+      <div class="note" id="note"></div>
+      <div class="refbox" id="refbox"></div>
+    </div>
+    <div class="card">
+      <div class="score" id="score">得分 0 / 0</div>
+      <div class="q" id="q">加载中…</div>
+      <div id="opts"></div>
+      <div class="exp" id="exp"></div>
+      <button class="opt" id="next" style="text-align:center;margin-top:12px;color:var(--tide);border-color:rgba(47,213,255,.4)">下一题</button>
+    </div>
+  </div>
+</div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');const W=cv.width,H=cv.height;
+let view='2d',t=0;
+const VIEWS={
+ '2d':{name:'2D 声纳',badge:'2D 声纳 · 瀑布图',how:'<b>是什么：</b>船正下方的一条垂直切片，随时间向左滚动。<br><b>怎么看：</b>先看底，再看鱼拱/亮斑，再看饵鱼和跃层。',note:'鱼拱是鱼穿过波束的轨迹；船速快会拉长。'},
+ down:{name:'下扫 DownScan',badge:'下扫 · 像航拍的海底',how:'<b>是什么：</b>船正下方一条“照片式”海底带，不是瀑布。<br><b>怎么看：</b>看底质、结构、贴底鱼；<b>没有鱼拱</b>，鱼是亮斑/小白点。',note:'下扫看结构最直观，但左右范围窄。'},
+ side:{name:'侧扫 SideScan',badge:'侧扫 · 左右两条带',how:'<b>是什么：</b>船左右两侧的条带，中央黑带是船下盲区。<br><b>怎么看：</b>看结构/沉船/礁盘的亮边和阴影；鱼是白点，靠阴影判断高度。',note:'侧扫扫得宽，但看不懂阴影就会把结构当鱼。'},
+ '3d':{name:'3D 结构',badge:'3D · 结构面',how:'<b>是什么：</b>把扫过的海底拼成 3D 地形/结构面。<br><b>怎么看：</b>看坡、沟、礁盘、沉船轮廓；<b>不判鱼种</b>，鱼只是点。',note:'3D 是“看地形”，不是“看鱼拱”。'},
+ live:{name:'实时前扫',badge:'实时前扫 · 视频式',how:'<b>是什么：</b>探头朝前，实时成像，不是历史瀑布。<br><b>怎么看：</b>看鱼的方向、靠近/远离、攻击；探头指哪看哪。',note:'实时前扫没有“历史”，要跟着鱼动。'},
+ section:{name:'断面',badge:'断面 · 沿轨迹切开',how:'<b>是什么：</b>沿船走过的轨迹，把水深/底形切成一张剖面。<br><b>怎么看：</b>看底形起伏、鱼离底高度、不同水层；不是时间轴。',note:'断面看“地形+鱼层”，适合规划下一趟怎么走。'}
+};
+const QUIZ={
+ '2d':{q:'2D 声纳里，鱼通常是什么形状？',opts:['拱形/弧线','正方形','三角形','一条直线'],a:0,e:'鱼穿过波束形成拱形；船速、波束会影响拱的宽窄。'},
+ down:{q:'下扫画面里，能看到鱼拱吗？',opts:['不能，鱼是亮斑/白点','能，和2D一样','只能看水温','只能看船速'],a:0,e:'下扫是海底照片式成像，没有2D的时间瀑布鱼拱。'},
+ side:{q:'侧扫中央的黑色条带是什么？',opts:['船正下方的盲区','鱼群','温跃层','深水区'],a:0,e:'侧扫左右两条带，中央是船下没有波束覆盖的盲区。'},
+ '3d':{q:'3D 结构图最适合看什么？',opts:['地形/沉船轮廓','鱼种','水温','潮汐'],a:0,e:'3D 是结构面，不是鱼种识别；鱼只是点。'},
+ live:{q:'实时前扫和 2D 最大的区别是？',opts:['实时、看鱼的方向','只能看底','没有颜色','只能淡水'],a:0,e:'实时前扫是视频式，能看到鱼朝哪游；2D 是历史瀑布。'},
+ section:{q:'断面图的横轴通常是什么？',opts:['距离/轨迹','时间','温度','潮汐'],a:0,e:'断面是沿轨迹切开，横轴是距离，不是时间。'}
+};
+
+const tabs=document.getElementById('tabs');
+Object.entries(VIEWS).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v.name;b.dataset.k=k;b.onclick=()=>setView(k);tabs.appendChild(b);});
+function setView(k){view=k;t=0;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));document.getElementById('badge').textContent=VIEWS[k].badge;document.getElementById('how').innerHTML=VIEWS[k].how;document.getElementById('note').textContent=VIEWS[k].note;
+ const rb=document.getElementById('refbox');
+ const refs={'2d':['screens_v9/real_lowrance_2d.jpg','真实 2D 参考：Lowrance HOOK2'],side:['screens_v9/real_side_scan.jpg','真实侧扫参考：侧扫瀑布图'],'3d':['screens_v9/real_structurescan_3d.jpg','真实 3D 参考：StructureScan 3D']};
+ rb.innerHTML=refs[k]?`<img src="${refs[k][0]}"><span>${refs[k][1]} · 写生参考，非本页渲染</span>`:'<span>这一类真实参考图待补；先看上面的形式示意。</span>';ask();}
+function bottom(x){return H*.62+Math.sin(x*.012)*H*.08+Math.sin(x*.031+1)*H*.04;}
+function draw2d(){
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a2a44');g.addColorStop(1,'#04121e');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const img=ctx.getImageData(0,0,W,H),d=img.data;
+ for(let x=0;x<W;x++){
+  const bd=bottom(x+Math.sin(t*.4)*3),th=18;
+  for(let y=0;y<H;y++){
+   const dist=Math.abs(y-bd);let v=Math.exp(-Math.pow(dist/th,2))*1.0+.25*Math.exp(-Math.pow((y-bd-28)/24,2));
+   v+=(Math.random()-.5)*.04;
+   if(v>.05){const i=(y*W+x)*4;d[i]=Math.min(255,d[i]+v*255);d[i+1]=Math.min(255,d[i+1]+v*220);d[i+2]=Math.min(255,d[i+2]+v*120);}
+  }
+ }
+ // arches
+ for(let i=0;i<7;i++){const x=(t*40+i*130)%(W+120)-60,y=H*.45+Math.sin(i)*40;ctx.strokeStyle='rgba(120,240,255,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,26,Math.PI*1.1,Math.PI*1.9);ctx.stroke();}
+ ctx.putImageData(img,0,0);ctx.fillStyle='rgba(200,240,255,.6)';ctx.font='10px ui-monospace';ctx.fillText('0m',8,14);ctx.fillText('30m',8,H-10);
+}
+function drawDown(){
+ ctx.fillStyle='#0a0d0f';ctx.fillRect(0,0,W,H);
+ // water top
+ ctx.fillStyle='#0d2c3a';ctx.fillRect(0,0,W,70);
+ // bottom texture
+ for(let y=70;y<H;y++){const v=.25+.2*Math.sin(y*.08+t)+Math.random()*.18;ctx.fillStyle=`rgb(${v*180},${v*160},${v*110})`;ctx.fillRect(0,y,W,1);}
+ // rocks
+ for(let i=0;i<8;i++){const x=(i*137+t*20)%W,y=140+(i%4)*60;ctx.fillStyle='rgba(240,230,190,.7)';ctx.beginPath();ctx.ellipse(x,y,38,18,.4,0,7);ctx.fill();ctx.fillStyle='rgba(20,20,20,.5)';ctx.beginPath();ctx.ellipse(x+20,y+12,30,12,.4,0,7);ctx.fill();}
+ // fish blobs
+ for(let i=0;i<10;i++){const x=(i*91+t*30)%W,y=120+Math.sin(i*2+t)*80;ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.ellipse(x,y,7,3,0,0,7);ctx.fill();}
+ ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='10px ui-monospace';ctx.fillText('船正下方一条带 · 无鱼拱',10,H-12);
+}
+function drawSide(){
+ ctx.fillStyle='#02080c';ctx.fillRect(0,0,W,H);
+ const mid=W/2;ctx.fillStyle='#000';ctx.fillRect(mid-26,0,52,H);
+ for(const dir of [-1,1]){
+  for(let x=0;x<W/2-26;x++){
+   const y=H*.55+Math.sin(x*.02)*30+Math.sin(x*.05)*12;
+   const v=.4+.4*Math.sin(x*.1+t*2);
+   ctx.fillStyle=`rgba(${v*220},${v*190},${v*80},.9)`;ctx.fillRect(dir<0?mid-26-x:mid+26+x,y,1,4);
+   ctx.fillStyle='rgba(0,0,0,.65)';ctx.fillRect(dir<0?mid-26-x:mid+26+x,y+4,1,20+Math.sin(x)*8);
+  }
+ }
+ for(let i=0;i<12;i++){const side=i%2?1:-1,x=mid+side*(40+(i*47+t*15)%320);const y=120+Math.sin(i)*70;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,2.5,0,7);ctx.fill();}
+ ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='10px ui-monospace';ctx.fillText('左',10,20);ctx.fillText('右',W-24,20);
+}
+function draw3d(){
+ ctx.fillStyle='#04121e';ctx.fillRect(0,0,W,H);
+ const cx=W/2,cy=H*.35,cell=14,cols=26,rows=22;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+  const h=Math.sin(c*.35+r*.25+t*.3)*18+Math.sin(c*.1)*10;
+  const x=cx+(c-r)*cell*.9, y=cy+(c+r)*cell*.45-h;
+  const d=(h+30)/60;
+  ctx.fillStyle=`rgba(${30+d*80},${80+d*120},${120+d*100},.75)`;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+cell*.9,y+cell*.45);ctx.lineTo(x,y+cell*.9);ctx.lineTo(x-cell*.9,y+cell*.45);ctx.closePath();ctx.fill();
+ }
+ ctx.strokeStyle='rgba(255,220,120,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-120,cy+180);ctx.bezierCurveTo(cx-40,cy+140,cx+40,cy+190,cx+130,cy+150);ctx.stroke();
+ for(let i=0;i<5;i++){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx-70+i*35,cy+150+Math.sin(i)*20,3,0,7);ctx.fill();}
+ ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='10px ui-monospace';ctx.fillText('3D 结构面 · 看地形，不判鱼种',10,H-12);
+}
+function drawLive(){
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#001824');g.addColorStop(1,'#02080c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(47,213,255,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W/2,H);ctx.lineTo(40,0);ctx.moveTo(W/2,H);ctx.lineTo(W-40,0);ctx.stroke();
+ for(let i=0;i<12;i++){const x=W/2+Math.sin(i*2.1+t)*170,y=H-(i*33+t*18)%H;ctx.fillStyle=`rgba(${120+Math.sin(i)*100},240,255,.85)`;ctx.beginPath();ctx.ellipse(x,y,8,4,0,0,7);ctx.fill();}
+ ctx.fillStyle='rgba(255,255,255,.65)';ctx.font='10px ui-monospace';ctx.fillText('实时前扫 · 探头朝前 · 看鱼的方向',10,H-12);
+}
+function drawSection(){
+ ctx.fillStyle='#07141c';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(47,213,255,.10)';ctx.fillRect(0,H*.25,W,H*.35);
+ for(let x=0;x<W;x++){const y=H*.55+Math.sin(x*.012)*40+Math.sin(x*.03)*15;ctx.fillStyle='#8a6a3a';ctx.fillRect(x,y,1,H-y);}
+ for(let i=0;i<8;i++){const x=50+i*85,y=H*.3+Math.sin(i)*40;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();}
+ ctx.strokeStyle='rgba(255,255,255,.25)';for(let d=0;d<=50;d+=10){const y=H*.1+d/50*H*.7;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillText(d+'m',4,y-2);}
+ ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='10px ui-monospace';ctx.fillText('断面 · 横轴距离 · 看底形与鱼层',10,H-12);
+}
+function render(){t+=.016;ctx.clearRect(0,0,W,H);if(view==='2d')draw2d();else if(view==='down')drawDown();else if(view==='side')drawSide();else if(view==='3d')draw3d();else if(view==='live')drawLive();else drawSection();requestAnimationFrame(render);}
+let score=0,answered=0,current=null,qi=0;
+function ask(){const v=QUIZ[view];current=v;document.getElementById('q').textContent=v.q;const box=document.getElementById('opts');box.innerHTML='';v.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>answer(i,b);box.appendChild(b);});const e=document.getElementById('exp');e.className='exp';e.textContent='';}
+function answer(i,btn){if(btn.disabled)return;const opts=[...document.querySelectorAll('.opt')];opts.forEach(b=>b.disabled=true);const ok=i===current.a;btn.classList.add(ok?'ok':'bad');if(!ok)opts[current.a].classList.add('ok');answered++;if(ok)score++;document.getElementById('score').textContent=`得分 ${score} / ${answered}`;const e=document.getElementById('exp');e.textContent=current.e;e.classList.add('show');}
+document.getElementById('next').onclick=()=>{qi++;ask();};
+const qs=new URLSearchParams(location.search);setView(VIEWS[qs.get('view')]?qs.get('view'):'2d');render();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿汐有渔 · Demo v9</title>
+<style>
+:root{--ink:#EAF6FF;--ink2:#A9BED2;--ink3:#6C849C;--tide:#2FD5FF;--coral:#FF7A3D;--line:rgba(150,225,255,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(120% 80% at 50% 0%,#0B2236 0%,#050C18 55%,#03070E 100%);color:var(--ink);
+  font-family:"Hiragino Sans GB","PingFang SC",-apple-system,sans-serif;min-height:100vh;padding:56px 24px 80px}
+.wrap{max-width:760px;margin:0 auto}
+.kicker{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.28em;color:var(--ink3)}
+h1{font-size:38px;letter-spacing:.06em;margin-top:14px}
+.lead{color:var(--ink2);font-size:13.5px;line-height:1.8;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+a.card{display:block;padding:18px;border-radius:18px;text-decoration:none;color:var(--ink);
+  background:rgba(255,255,255,.04);border:1px solid var(--line);transition:transform .15s,border-color .2s}
+a.card:hover{transform:translateY(-2px);border-color:rgba(47,213,255,.5)}
+a.card.primary{grid-column:1/-1;background:linear-gradient(120deg,rgba(47,213,255,.12),rgba(155,140,255,.10));border-color:rgba(47,213,255,.35)}
+.card b{font-size:16px}
+.card span{display:block;font-size:11.5px;color:var(--ink3);margin-top:6px;line-height:1.6}
+.card .tag{display:inline-block;font-size:9.5px;letter-spacing:.12em;color:var(--tide);border:1px solid rgba(47,213,255,.3);border-radius:10px;padding:2px 8px;margin-bottom:10px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.shots a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.shots img{width:100%;display:block}
+.note{margin-top:30px;font-size:11px;color:var(--ink3);line-height:1.9}
+code{font-family:ui-monospace,Menlo,monospace;color:var(--ink2)}
+</style></head><body><div class="wrap">
+<div class="kicker">AXI · DEMO INDEX</div>
+<h1>阿汐有渔 · v9 场景版</h1>
+<div class="lead">钓鱼 / 赶海双场景；百科页面化；钓伴进渔圈；地图标记颜色+形状；零 emoji 自绘图标。<br>建议用 Chrome 打开，地图需要联网加载底图。</div>
+
+<div class="grid">
+  <a class="card primary" href="阿汐有渔_Demo_v9_场景版.html">
+    <span class="tag">LATEST</span>
+    <b>打开 Demo v9 →</b>
+    <span>钓鱼 / 赶海切换 · 新手引导 · 百科 · 钓伴 · 地图标记 · 来源标注</span>
+  </a>
+  <a class="card" href="阿汐有渔_Demo_v9_场景版.html?page=tide"><b>赶海</b><span>沿海城市门禁 · 潮汐 / 地点 / 物种 / 安全</span></a>
+  <a class="card" href="阿汐有渔_Demo_v9_场景版.html?page=dex"><b>百科</b><span>19 种鱼（9 种实拍）+ 工具 6 类</span></a>
+  <a class="card" href="阿汐有渔_Demo_v9_场景版.html?page=mate"><b>钓伴</b><span>渔圈频道 · 水域认证 · 点亮数</span></a>
+  <a class="card" href="阿汐有渔_Demo_v9_场景版.html?sheet=legend"><b>地图图例</b><span>颜色 + 形状 = 能不能钓</span></a>
+  <a class="card" href="sonar_refs.html"><b>真机鱼探图库</b><span>8 张真实屏 · 品牌/视图</span></a>
+  <a class="card" href="garmin_2d_gl.html"><b>Garmin 2D · GLSL</b><span>片元着色器强度场</span></a>
+  <a class="card" href="garmin_2d.html"><b>Garmin 2D 写生</b><span>细拱/橙红底/颗粒噪点</span></a>
+  <a class="card" href="sonar_scenarios.html"><b>情景动态课</b><span>鱼群/单鱼/贴底/礁石/跃层/假回波</span></a>
+  <a class="card" href="sonar_views.html"><b>视图类型课</b><span>2D/下扫/侧扫/3D/实时/断面</span></a>
+  <a class="card" href="sonar_brand_sim.html"><b>品牌模拟课</b><span>Garmin/Lowrance/Humminbird/Simrad</span></a>
+  <a class="card" href="sonar_brands.html"><b>品牌实拍课</b><span>真实鱼探屏 · 按品牌学</span></a>
+  <a class="card" href="fishfinder.html"><b>鱼探读图课</b><span>合成回波 + 读图题</span></a>
+  <a class="card" href="阿汐有渔_Demo_v9_场景版.html?today=1"><b>今天去哪</b><span>资源/窗口/技法排序</span></a>
+  <a class="card" href="阿汐有渔_Demo_v9_场景版.html?method=micro"><b>钓法 · 微物</b><span>竿/轮/线/饵/手法全套</span></a>
+  <a class="card" href="阿汐有渔_Demo_v9_场景版.html?plan=wn_szw_nanan"><b>动作清单</b><span>到点后一步一张卡</span></a>
+  <a class="card" href="阿汐有渔_Demo_v9_场景版.html?spot=wn_szw_nanan"><b>资源窗口</b><span>资源×窗口×技法评分</span></a>
+  <a class="card" href="阿汐有渔_Demo_v9_场景版.html?onb=1"><b>重看新手引导</b><span>?onb=1 强制展示，不受本地记录影响</span></a>
+  <a class="card" href="阿汐有渔_Demo_v9_场景版.html?wxq=温榆河"><b>看天 · 温榆河</b><span>定位 / 搜索 / 放大到钓点</span></a>
+</div>
+
+<div class="shots">
+  <a href="screens_v9/01_map.png"><img src="screens_v9/01_map.png" alt="地图"></a>
+  <a href="screens_v9/02_tide.png"><img src="screens_v9/02_tide.png" alt="赶海"></a>
+  <a href="screens_v9/12_fish_real.png"><img src="screens_v9/12_fish_real.png" alt="百科"></a>
+</div>
+
+<div class="note">
+  旧版：<a style="color:var(--ink2)" href="../demo_v8/阿汐有渔_Demo_v8_汐光.html">v8</a> ·
+  设计规范：<a style="color:var(--ink2)" href="../demo_pkg/docs/01_UI设计标准_v3_汐光Tidelight.md">UI 标准 v3</a><br>
+  参数：<code>?onb=1</code> 新手引导 · <code>?method=micro</code> 钓法 · <code>?plan=钓点id</code> 动作清单 · <code>?spot=钓点id</code> 资源窗口
+</div>
+</div></body></html>

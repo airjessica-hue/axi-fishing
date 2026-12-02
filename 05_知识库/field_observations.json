@@ -1,0 +1,13 @@
+[
+  {
+    "id": "obs.wenyu.catfish.pm",
+    "spot": "温榆河",
+    "species": "鲶鱼",
+    "window": "14:00 以后一段时间",
+    "season": "待确认",
+    "source": "用户口述（海洋）",
+    "confidence": "T3",
+    "status": "draft",
+    "note": "与文献夜间20-23时峰不一致，先记为本地模式，不改全局曲线"
+  }
+]
